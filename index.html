@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="/style.css?v=34"><script src="/content.js?v=28" defer></script><script src="/app.js?v=33" defer></script></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 9v11h13V9M10 20v-6h4v6"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-11 0v11m4-7h4m-4 3h3"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.3 5.7L8 16l2.3-5.7L16 8Z"/></symbol>
+<symbol id="i-forum" viewBox="0 0 24 24"><path d="M20 5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="i-plan-assistant" viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1v3l4-3h7a3 3 0 0 0 3-3v-3M7 10h5m-5 4h10"/><path d="M18.5 2c.5 2.2 1.3 3 3.5 3.5-2.2.5-3 1.3-3.5 3.5-.5-2.2-1.3-3-3.5-3.5 2.2-.5 3-1.3 3.5-3.5Z"/></symbol>
+<symbol id="i-plan-ask" viewBox="0 0 48 48">
+  <path fill="white" d="M10 8h23a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H19l-9 7v-7a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z"/>
+  <path d="M12 17h16m-16 6h9"/>
+  <circle cx="35" cy="31" r="9" fill="var(--red)" stroke="none"/>
+  <path stroke="white" d="M35 35v-8m-3.5 3.5L35 27l3.5 3.5"/>
+</symbol>
+<symbol id="i-plan-checklist" viewBox="0 0 48 48">
+  <rect x="9" y="8" width="30" height="34" rx="4" fill="white"/>
+  <rect x="17" y="5" width="14" height="7" rx="2.5" fill="currentColor"/>
+  <path stroke="var(--red)" stroke-width="2.6" d="m14 21 2.5 2.5 4.5-5m-7 13 2.5 2.5 4.5-5"/>
+  <path d="M26 22h7m-7 9h7"/>
+</symbol>
+<symbol id="i-plan-save" viewBox="0 0 48 48">
+  <rect x="4" y="8" width="40" height="32" rx="4" fill="white"/>
+  <path d="M4 17h40m-32 7h10m-10 6h7"/>
+  <circle cx="10" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+  <circle cx="15" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+  <path d="M28 7h9v23l-4.5-4-4.5 4Z" fill="var(--red)" stroke="var(--red)"/>
+</symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4-7 4V5a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.5 1-4.7 4.6 1.1 6.5-5.7-3.1-5.7 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+<symbol id="i-pass" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8m-4-4c-2 2.6-2 5.4 0 8 2-2.6 2-5.4 0-8m-3 11h6"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7zM11 13 22 2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5 8 3l2.6 5-2.2 2.2a14 14 0 0 0 5.4 5.4l2.2-2.2 5 2.6-.5 2.5a3 3 0 0 1-3.4 2.3A17.2 17.2 0 0 1 3.2 6.9a3 3 0 0 1 2.3-3.4Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.2-7.5 11-7.5 11s-7.5-5.8-7.5-11a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5 5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zm0 0v5h5M8 12h8m-8 4h8"/></symbol>
+<symbol id="i-pass-copy" viewBox="0 0 24 24"><path d="M4 6v13a2 2 0 0 0 2 2h10"/><rect x="7" y="2" width="13" height="16" rx="2"/><circle cx="13.5" cy="8" r="2.4"/><path d="M10.5 14h6"/></symbol>
+<symbol id="i-id-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c1-3 5-3 6 0m3-6h5m-5 4h4"/></symbol>
+<symbol id="i-medical" viewBox="0 0 24 24"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="2.5" y="7" width="19" height="14" rx="2.5"/><path d="M12 11v6m-3-3h6" stroke="var(--red)" stroke-width="2.2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5c0 5-4 8.5-8 10.5C8 19.5 4 16 4 11V6Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-portrait" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="1.5"/><circle cx="12" cy="9" r="3"/><path d="M7.5 17.5c.5-5.5 8.5-5.5 9 0Z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 7V4h6v3m-6 4v6m6-6v6"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M8 15v-1a4 4 0 0 0-.6-2.1 5 5 0 1 1 9.2 0A4 4 0 0 0 16 14v1m-9 6h10"/><rect x="5" y="15" width="14" height="4" rx="1"/></symbol>
+<symbol id="i-flight" viewBox="0 0 24 24"><path d="m21 3-1.8 5.4-4 4L16 20l-2 2-3-6-3 3v2l-2 1-1-4-4-1 1-2h2l3-3-6-3 2-2 7.6.8 4-4L21 3Z"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M11 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h6m-1-8h11m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.25 22v-8.8h2.97l.45-3.44h-3.42v-2.2c0-1 .28-1.68 1.72-1.68h1.83V2.8a24 24 0 0 0-2.67-.14c-2.64 0-4.45 1.6-4.45 4.56v2.54H7.7v3.44h2.98V22z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3.5 8.5h3.7v12H3.5zm6.25 0h3.55v1.64h.05a3.9 3.9 0 0 1 3.5-1.92c3.75 0 4.45 2.47 4.45 5.7v6.58h-3.7v-5.84c0-1.4-.03-3.2-1.96-3.2-1.96 0-2.26 1.52-2.26 3.1v5.94H9.75z"/><circle cx="5.35" cy="4.8" r="2.05" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2.8 7A4 4 0 0 1 6.2 4.7C8.4 4.5 10.2 4.5 12 4.5s3.6 0 5.8.2A4 4 0 0 1 21.2 7c.55 1.65.55 8.35 0 10a4 4 0 0 1-3.4 2.3c-2.2.2-4 .2-5.8.2s-3.6 0-5.8-.2A4 4 0 0 1 2.8 17c-.55-1.65-.55-8.35 0-10ZM10 8.6v6.8l6-3.4z"/></symbol>
+</svg>
+<a class="skip" data-copy="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header" id="top">
+  <div class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/"><img src="/rmit-global-mobility.svg" width="112" height="72" alt="RMIT Global Mobility"></a>
+      <nav class="site-nav" data-label="nav" aria-label="Điều hướng chính">
+        <a id="nav-home" href="/"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-copy="contactHome">Trang chủ</span></a>
+        <a id="nav-dashboard" href="/?page=dashboard"><svg aria-hidden="true"><use href="#i-dashboard"/></svg><span data-copy="navDashboard">Bảng theo dõi</span></a>
+        <a id="nav-discover" href="/?page=guides"><svg aria-hidden="true"><use href="#i-compass"/></svg><span data-copy="navDiscover">Khám phá</span></a>
+        <a id="nav-forum" href="/?page=faq"><svg aria-hidden="true"><use href="#i-forum"/></svg><span data-copy="navForum">Hỏi đáp</span></a>
+        <a id="nav-contact" href="/contact"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-copy="contactTitle">Liên hệ</span></a>
+      </nav>
+      <div class="header-tools">
+        <a class="header-plan" id="nav-plan" href="/?page=plan"><svg aria-hidden="true"><use href="#i-plan-assistant"/></svg>Plan with AI</a>
+        <a class="header-track" id="nav-status" href="/status" data-label="consultationTrack" aria-label="Tra cứu trạng thái"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-copy="navStatus">Tra cứu</span></a>
+        <div class="language" data-label="languages" role="group" aria-label="Ngôn ngữ"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<button class="consultation-shortcut" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" hidden>
+  <span class="consultation-shortcut-icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
+  <span class="consultation-shortcut-label" data-copy="consultationShortcut">Đặt lịch tư vấn</span>
+</button>
+<main id="main">
+<div id="home-page">
+  <section class="hero nav-target" id="gioi-thieu" aria-labelledby="home-title">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="hero-welcome" data-copy="homeWelcome">Chào mừng bạn đến với Global Mobility</p>
+        <h1 id="home-title" data-copy="homeTitle">Sẵn sàng cho bước tiếp theo?</h1>
+        <p class="hero-tagline" data-copy="homeTagline">Chuẩn bị hồ sơ, từng bước một.</p>
+        <p class="lede" data-copy="lede">Hỗ trợ về visa, nhập cảnh và hồi hương cho nhân viên quốc tế và người phụ thuộc.</p>
+        <nav class="home-guides nav-target" id="huong-dan" aria-labelledby="home-guides-title" tabindex="-1">
+          <h2 id="home-guides-title" data-copy="homeGuidesTitle">Bạn cần hỗ trợ gì?</h2>
+          <ul class="home-guide-list">
+            <li>
+              <a href="/?page=guides&amp;topic=visa-renewal" class="mobility-service">
+                <span class="tile"><svg aria-hidden="true"><use href="#i-pass"/></svg></span>
+                <span>
+                  <strong data-copy="homeRenew">Gia hạn giấy tờ</strong>
+                  <small data-copy="homeRenewDetails">Giấy phép lao động · Visa · Thẻ tạm trú</small>
+                </span>
+                <svg class="service-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="/?page=guides&amp;topic=departure" class="mobility-service">
+                <span class="tile"><svg aria-hidden="true"><use href="#i-plane"/></svg></span>
+                <span>
+                  <strong data-copy="homeDeparture">Chuẩn bị rời Việt Nam</strong>
+                  <small data-copy="homeDepartureDetails">Visa xuất cảnh · Vé hồi hương</small>
+                </span>
+                <svg class="service-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hero-mascots" role="img" data-label="art" aria-label="Hai chú mèo Global Mobility đeo huy hiệu đỏ cúi chào">
+        <span class="mascot-orbit" aria-hidden="true"></span>
+        <span class="mascot-plane" aria-hidden="true"><svg><use href="#i-plane"/></svg></span>
+        <img class="hero-mascot hero-mascot-left" src="/hero.svg" alt="" width="1536" height="1024" decoding="async">
+        <img class="hero-mascot hero-mascot-right" src="/hero.svg" alt="" width="1536" height="1024" decoding="async">
+        <span class="mascot-spark mascot-spark-left" aria-hidden="true"></span>
+        <span class="mascot-spark mascot-spark-right" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  <section class="home-overview nav-target" id="global-mobility" aria-labelledby="home-overview-title">
+    <div class="wrap home-overview-inner">
+      <h2 id="home-overview-title" data-copy="homeOverviewTitle">RMIT Global Mobility hỗ trợ gì?</h2>
+      <div class="home-overview-copy">
+        <p data-copy="homeOverviewRole">Global Mobility hỗ trợ nhân viên quốc tế của RMIT Vietnam và người phụ thuộc chuẩn bị giấy phép lao động, visa và thẻ tạm trú. Khi bạn rời Việt Nam, nhóm hỗ trợ thủ tục xuất cảnh và sắp xếp vé hồi hương nếu bạn đủ điều kiện.</p>
+        <p data-copy="homeOverviewUse">Dùng cẩm nang này để biết cần làm gì ở từng bước, chuẩn bị đúng giấy tờ và lưu các mốc quan trọng trên lịch.</p>
+      </div>
+    </div>
+  </section>
+  <section class="home-journeys nav-target" id="quy-trinh" aria-labelledby="home-journeys-title">
+    <div class="wrap">
+      <h2 id="home-journeys-title" data-copy="homeJourneysTitle">Gia hạn và xuất cảnh từng bước</h2>
+      <div id="home-journey-list"></div>
+    </div>
+  </section>
+  <section class="home-preparation" aria-labelledby="home-preparation-title">
+    <div class="wrap">
+      <h2 id="home-preparation-title" data-copy="homePreparationTitle">Trước khi bắt đầu</h2>
+      <ul class="preparation-list">
+        <li>
+          <svg aria-hidden="true"><use href="#i-calendar"/></svg>
+          <h3 data-copy="homeDatesTitle">Kiểm tra các mốc quan trọng</h3>
+          <p data-copy="homeDatesBody">Ghi lại ngày giấy tờ hết hạn, lịch đi lại sắp tới và ngày làm việc cuối cùng nếu bạn chuẩn bị rời Việt Nam.</p>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#i-file"/></svg>
+          <h3 data-copy="homeDocumentsTitle">Xem giấy tờ cần chuẩn bị</h3>
+          <p data-copy="homeDocumentsBody">Mỗi hướng dẫn có checklist riêng. Nếu làm hồ sơ cho người phụ thuộc, hỏi Global Mobility về giấy tờ cần thêm.</p>
+          <a class="staff-portal-link" href="/?page=guides" data-copy="homePreparationGuides">Xem các hướng dẫn</a>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          <h3 data-copy="homeConsultTitle">Trao đổi nếu có vướng mắc</h3>
+          <p data-copy="homeConsultBody">Khi gửi yêu cầu tư vấn, ghi rõ bạn đang ở bước nào và có hạn nào sắp tới để nhóm hiểu tình huống của bạn.</p>
+          <button class="staff-portal-link preparation-consultation" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" data-copy="consultationShortcut">Đặt lịch tư vấn</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="home-faq nav-target" id="hoi-dap" aria-labelledby="home-faq-title">
+    <div class="wrap">
+      <h2 id="home-faq-title" data-copy="homeFaqTitle">Câu hỏi thường gặp</h2>
+      <h3 data-copy="homeFaqPrompt">Bạn đang tìm câu trả lời hoặc cần thêm thông tin?</h3>
+      <p data-copy="homeFaqIntro">Xem mục Câu hỏi thường gặp để tìm hiểu về thủ tục gia hạn giấy phép lao động, visa hoặc thẻ tạm trú, các lưu ý khi đi lại trong thời gian xử lý hồ sơ và chính sách hỗ trợ vé hồi hương cho bạn và người phụ thuộc.</p>
+      <a class="button qa-link home-faq-link" href="/?page=faq" data-copy="homeFaqAll">Xem câu hỏi thường gặp</a>
+    </div>
+  </section>
+</div>
+<div id="plan-page" hidden>
+  <section class="plan-hero" aria-labelledby="plan-title">
+    <form class="wrap plan-workspace plan-composer" id="plan-form">
+      <div class="plan-entry">
+        <div class="page-heading plan-heading">
+          <h1 id="plan-title" data-copy="planTitle"></h1>
+        </div>
+        <p class="plan-preview-note">
+          <span id="plan-preview-note" data-copy="planPreviewNote"></span>
+        </p>
+      </div>
+      <section class="plan-section plan-how nav-target" id="plan-how" aria-labelledby="plan-how-title" tabindex="-1">
+        <h2 id="plan-how-title" data-copy="planHowTitle"></h2>
+        <ol id="plan-how-steps" class="plan-how-steps" role="list"></ol>
+      </section>
+      <div id="plan-builder">
+        <ol class="plan-stepper" data-label="planStepsLabel">
+          <li aria-current="step"><span aria-hidden="true">1</span><strong data-copy="planStepGoal"></strong></li>
+          <li><span aria-hidden="true">2</span><strong data-copy="planStepPeople"></strong></li>
+          <li><span aria-hidden="true">3</span><strong data-copy="planStepDates"></strong></li>
+        </ol>
+        <button type="button" class="plan-back" id="plan-back" hidden><span aria-hidden="true">←</span> <span data-copy="planBack"></span></button>
+        <section class="plan-panel plan-try plan-section" data-plan-step="0" aria-labelledby="plan-try-title">
+          <h2 id="plan-try-title" tabindex="-1" data-copy="planTry"></h2>
+          <p class="plan-step-hint" data-copy="planChooseOne"></p>
+          <ul class="plan-examples" id="plan-examples">
+            <li><button type="button" aria-pressed="false" data-plan-example="renew">
+              <span class="plan-scene" aria-hidden="true">
+                <span class="plan-character"></span><span class="plan-prop"><svg><use href="#i-pass"/></svg></span>
+              </span>
+              <span class="plan-example-label"><span data-copy="planExampleRenew"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </button></li>
+            <li><button type="button" aria-pressed="false" data-plan-example="exit">
+              <span class="plan-scene" aria-hidden="true">
+                <span class="plan-character"></span><span class="plan-prop"><svg><use href="#i-plane"/></svg></span>
+              </span>
+              <span class="plan-example-label"><span data-copy="planExampleExit"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </button></li>
+          </ul>
+        </section>
+        <section class="plan-panel plan-section" data-plan-step="1" aria-labelledby="plan-people-title" hidden>
+          <h2 id="plan-people-title" data-copy="planFamilyLabel" tabindex="-1"></h2>
+          <fieldset class="plan-family" id="plan-family">
+            <legend class="sr-only" data-copy="planFamilyLabel"></legend>
+            <div class="plan-family-choices">
+              <label><input type="radio" name="family" value="no"><span data-copy="planFamilyNo"></span></label>
+              <label><input type="radio" name="family" value="yes" aria-controls="plan-travellers"><span data-copy="planFamilyYes"></span></label>
+              <label><input type="radio" name="family" value="" checked><span data-copy="planFamilyUnknown"></span></label>
+            </div>
+            <fieldset class="plan-travellers" id="plan-travellers" hidden>
+              <legend data-copy="planFamilyMembers"></legend>
+              <div class="plan-family-members">
+                <label><input name="traveller" type="checkbox" value="spouse"><span><strong data-copy="planSpouse"></strong><small data-copy="planSpouseProof"></small></span></label>
+                <label><input name="traveller" type="checkbox" value="child"><span><strong data-copy="planChildren"></strong><small data-copy="planChildProof"></small></span></label>
+              </div>
+              <p><span data-copy="planFamilyDocs"></span> <a id="plan-family-guide" class="guide-detail-link" hidden></a></p>
+            </fieldset>
+          </fieldset>
+          <button type="button" class="button red rounded-action wizard-continue" id="plan-next"><span data-copy="planToDates"></span> <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="plan-panel plan-section" data-plan-step="2" aria-labelledby="plan-dates-title" hidden>
+          <h2 id="plan-dates-title" data-copy="planWhen" tabindex="-1"></h2>
+          <div class="plan-options">
+            <div class="plan-date-field plan-start-field">
+              <label class="plan-control-label" for="plan-start" data-copy="tlStart"></label>
+              <input type="date" id="plan-start" name="startDate" required>
+            </div>
+            <div class="plan-date-field">
+              <label class="plan-control-label" for="plan-date"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-copy="planTargetDate"></span></label>
+              <div class="plan-date-inputs">
+                <select name="dateKind" id="plan-date-kind" data-label="planDateKind">
+                  <option value="target" data-copy="planDateTarget"></option>
+                  <option value="flight" data-copy="planDateFlight"></option>
+                  <option value="permitExpiry" data-copy="planDatePermit"></option>
+                  <option value="trcExpiry" data-copy="planDateTrc"></option>
+                  <option value="lastDay" data-copy="planDateLastDay"></option>
+                  <option value="visaExpiry" data-copy="planDateVisa"></option>
+                </select>
+                <input type="date" id="plan-date" name="targetDate">
+              </div>
+            </div>
+          </div>
+          <fieldset class="plan-family plan-extra" id="plan-extra" hidden>
+            <legend class="plan-control-label" data-copy="planOptionalTasks"></legend>
+            <div class="plan-family-choices" id="plan-extra-choices"></div>
+          </fieldset>
+          <button class="button red rounded-action plan-submit wizard-continue" type="submit" data-copy="planSubmit"></button>
+        </section>
+      </div>
+    </form>
+  </section>
+  <div class="wrap plan-surface">
+    <p class="sr-only" id="plan-update-status" role="status"></p>
+    <section class="plan-result nav-target" id="plan-result" aria-labelledby="plan-result-title" hidden></section>
+    <nav class="plan-section" aria-labelledby="plan-support-title">
+      <h2 id="plan-support-title" data-copy="planSupport"></h2>
+      <ul class="plan-features">
+        <li><a href="/?page=dashboard#gia-han-checklist">
+          <svg aria-hidden="true"><use href="#i-pass"/></svg><span data-copy="planFeatureRenew"></span>
+        </a></li>
+        <li><a href="/?page=dashboard#xuat-nhap-canh-checklist">
+          <svg aria-hidden="true"><use href="#i-plane"/></svg><span data-copy="planFeatureExit"></span>
+        </a></li>
+        <li><a id="plan-calendar-tool" href="/?page=dashboard#dashboard-calendar">
+          <svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-copy="planFeatureDates"></span>
+        </a></li>
+        <li><a id="plan-saved-tool" href="/?page=dashboard#dashboard-plan-title">
+          <svg aria-hidden="true"><use href="#i-bookmark"/></svg><span data-copy="planFeatureSave"></span>
+        </a></li>
+      </ul>
+    </nav>
+    <section class="plan-section plan-faq" aria-labelledby="plan-faq-title">
+      <div class="plan-faq-heading">
+        <h2 id="plan-faq-title" data-copy="planFaq"></h2>
+        <a class="guide-detail-link" href="/?page=faq"><span data-copy="planMoreFaq"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="plan-faq-grid">
+        <article><h3 data-copy="planFaqDocumentsQuestion"></h3><p data-copy="planFaqDocumentsAnswer"></p></article>
+        <article><h3 data-copy="planFaqSaveQuestion"></h3><p data-copy="planFaqSaveAnswer"></p></article>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="dashboard-page" hidden>
+  <section class="wrap page-content dashboard" aria-labelledby="dashboard-title">
+    <div class="page-heading dashboard-heading">
+      <div><h1 id="dashboard-title" data-copy="navDashboard"></h1><p data-copy="dashboardIntro"></p></div>
+      <div class="dashboard-actions">
+        <a class="guide-detail-link" href="/status"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-copy="consultationTrack"></span></a>
+        <a id="dashboard-plan-action" class="button red rounded-action" href="/?page=plan"><svg aria-hidden="true"><use href="#i-plan-assistant"/></svg><span data-copy="dashboardStartPlan"></span></a>
+      </div>
+    </div>
+    <nav class="discover-tabs dashboard-tabs" data-label="dashboardTopics">
+      <a href="/?page=dashboard&amp;topic=visa-renewal" data-dashboard-topic="renew"><svg aria-hidden="true"><use href="#i-pass"/></svg><span data-copy="tabRenew"></span></a>
+      <a href="/?page=dashboard&amp;topic=departure" data-dashboard-topic="exit"><svg aria-hidden="true"><use href="#i-plane"/></svg><span data-copy="tabTravel"></span></a>
+    </nav>
+    <div class="dashboard-workspace">
+      <div class="dashboard-main">
+        <section class="dashboard-agenda" aria-labelledby="dashboard-dates-title">
+          <div class="dashboard-agenda-heading">
+            <h2 id="dashboard-dates-title" data-copy="dashboardDates"></h2>
+            <a href="#dashboard-calendar" class="dashboard-agenda-link"><span data-copy="planOpenCalendar"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div id="dashboard-dates"></div>
+        </section>
+        <section class="dashboard-checklists" aria-labelledby="dashboard-progress-title">
+          <h2 id="dashboard-progress-title" data-copy="dashboardProgress"></h2>
+          <div class="dashboard-list" id="dashboard-checklist-list"></div>
+        </section>
+        <button type="button" class="button qa-link dashboard-photo-action nav-target" id="gia-han-photo-tools" aria-haspopup="dialog" aria-controls="photo-dialog">
+          <svg aria-hidden="true"><use href="#i-camera"/></svg><span data-copy="photoTitle"></span>
+        </button>
+        <section class="page-panel dashboard-saved" aria-labelledby="dashboard-plan-title">
+          <h2 id="dashboard-plan-title"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span data-copy="dashboardPlan"></span></h2>
+          <div id="dashboard-saved-plan"></div>
+        </section>
+        <section class="page-panel dashboard-important nav-target" id="dashboard-important" aria-labelledby="dashboard-important-title">
+          <div class="faq-section-heading">
+            <h2 id="dashboard-important-title" data-copy="faqHighlightsTitle"></h2>
+            <a id="dashboard-faq-forum" class="guide-detail-link" href="/?page=faq"><span data-copy="faqBrowse"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p id="dashboard-faq-empty" data-copy="faqHighlightsEmpty"></p>
+          <ul class="important-faq-list" id="dashboard-highlights"></ul>
+          <template id="dashboard-highlight-template">
+            <li class="nav-target" tabindex="-1">
+              <div>
+                <blockquote><mark class="faq-highlight"></mark></blockquote>
+                <a class="faq-quote-source"><span></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+              <button type="button" class="faq-action faq-unmark"></button>
+            </li>
+          </template>
+          <div id="dashboard-legacy-faq" hidden>
+            <h3 data-copy="faqImportantTitle"></h3>
+            <ul class="important-faq-list" id="dashboard-faq-list"></ul>
+          </div>
+          <p class="faq-feedback" id="dashboard-faq-feedback" role="status"></p>
+        </section>
+      </div>
+      <div id="dashboard-calendar" class="nav-target" tabindex="-1"></div>
+    </div>
+    <section class="dashboard-data" aria-labelledby="dashboard-data-title">
+      <div><h2 id="dashboard-data-title" data-copy="dashboardDataTitle"></h2>
+        <p data-copy="dashboardDataScope"></p></div>
+      <button type="button" class="dashboard-delete" id="dashboard-delete-open" aria-haspopup="dialog" aria-controls="dashboard-delete-dialog" data-copy="dashboardDelete"></button>
+      <p id="dashboard-delete-status" role="status"></p>
+    </section>
+    <dialog id="dashboard-delete-dialog" aria-labelledby="dashboard-delete-title" aria-describedby="dashboard-delete-description">
+      <h2 id="dashboard-delete-title" data-copy="dashboardDeleteTitle"></h2>
+      <p id="dashboard-delete-description" data-copy="dashboardDeleteWarning"></p>
+      <div class="dashboard-dialog-actions">
+        <button type="button" class="faq-action" id="dashboard-delete-cancel" autofocus data-copy="dashboardKeep"></button>
+        <button type="button" class="button red" id="dashboard-delete-confirm" data-copy="dashboardConfirmDelete"></button>
+      </div>
+    </dialog>
+  </section>
+</div>
+<div id="guide-page" hidden>
+  <div class="wrap page-content guide-page-content">
+    <header class="discover-header">
+      <h1 data-copy="navDiscover">Khám phá</h1>
+      <nav class="discover-tabs" aria-label="Khám phá" data-label="navDiscover">
+        <a href="/?page=guides&amp;topic=visa-renewal" data-guide-option="renew"><svg aria-hidden="true"><use href="#i-pass"/></svg><span data-copy="tabRenew"></span></a>
+        <a href="/?page=guides&amp;topic=departure" data-guide-option="exit"><svg aria-hidden="true"><use href="#i-plane"/></svg><span data-copy="tabTravel"></span></a>
+      </nav>
+    </header>
+    <section id="guide-selection" aria-labelledby="guide-page-title">
+      <div id="guide-body"></div>
+      <div class="guide-resources">
+        <a class="button qa-link" href="/?page=faq" data-copy="faqTitle">Câu hỏi thường gặp</a>
+        <button class="guide-mobile-consult button red rounded-action" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" data-copy="consultationShortcut">Đặt lịch tư vấn</button>
+        <button class="staff-portal-link guide-film" id="open-film" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-copy="openFilm">Xem hoạt hình tổng quan</span></button>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="faq-page" hidden>
+  <section class="wrap page-content page-content-narrow" id="faq" aria-labelledby="faq-title">
+    <div class="page-heading">
+      <h1 id="faq-title" data-copy="faqTitle">Câu hỏi thường gặp</h1>
+      <p data-copy="faqIntro">Giải đáp về gia hạn giấy tờ, xuất cảnh và hỗ trợ hồi hương cho nhân viên RMIT Việt Nam.</p>
+    </div>
+    <div class="faq-picker page-panel">
+      <div class="faq-step">
+        <label for="faq-topic-select" data-copy="faqTopicStep">Bước 1 · Chọn chủ đề bên dưới</label>
+        <div class="faq-choice">
+          <select id="faq-topic-select" aria-controls="faq-question-select">
+            <option value="" data-copy="faqTopicSelect">Chọn chủ đề</option>
+            <option value="faqTopicRenewal" data-copy="faqTopicRenewal">Gia hạn giấy tờ và đi lại</option>
+            <option value="faqTopicDeparture" data-copy="faqTopicDeparture">Visa xuất cảnh và đăng ký vé hồi hương</option>
+            <option value="faqTopicEligibility" data-copy="faqTopicEligibility">Điều kiện hỗ trợ và người phụ thuộc</option>
+            <option value="faqTopicCosts" data-copy="faqTopicCosts">Chi phí, hoàn tiền và thuế</option>
+          </select>
+        </div>
+      </div>
+      <div class="faq-step">
+        <label for="faq-question-select" data-copy="faqQuestionStep">Bước 2 · Chọn câu hỏi bên dưới</label>
+        <div class="faq-choice">
+          <select id="faq-question-select" aria-controls="faq-answer" disabled>
+            <option value="" data-copy="faqQuestionSelect">Chọn câu hỏi</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="faq-answer">
+      <article class="faq-answer nav-target" aria-labelledby="faq-answer-title" hidden>
+        <div id="faq-passage" aria-live="polite" aria-atomic="true">
+          <h2 id="faq-answer-title" tabindex="-1"></h2>
+          <p id="faq-answer-text"></p>
+        </div>
+        <a class="staff-portal-link" id="faq-answer-workflow" data-copy="workflow" hidden>Quy trình đăng ký chuyến bay hồi hương (cần đăng nhập RMIT) ↗</a>
+        <a class="guide-detail-link" id="faq-view-dashboard" href="/?page=dashboard#dashboard-important" hidden><span data-copy="faqViewDashboard"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="faq-feedback" id="faq-mark-feedback" role="status"></p>
+      </article>
+    </div>
+    <section class="faq-explore" aria-labelledby="faq-explore-title">
+      <div class="faq-section-heading">
+        <h2 id="faq-explore-title" data-copy="faqExplore"></h2>
+        <button class="faq-action" type="button" id="faq-suggest-open" aria-haspopup="dialog" aria-controls="faq-suggest-dialog"><svg aria-hidden="true"><use href="#i-forum"/></svg><span data-copy="faqSuggest"></span></button>
+      </div>
+      <ul class="faq-question-links" id="faq-suggestions"></ul>
+    </section>
+  </section>
+  <dialog class="consultation-dialog" id="faq-suggest-dialog" aria-labelledby="faq-suggest-title">
+    <div class="consultation-section">
+      <div class="consultation-heading">
+        <h2 id="faq-suggest-title" data-copy="faqSuggest"></h2>
+        <button type="button" class="consultation-close" id="faq-suggest-close" data-label="faqSuggestClose">×</button>
+      </div>
+      <form id="faq-suggest-form" action="/api/consultation/forum-suggestions" method="post" novalidate>
+        <label for="faq-suggest-question" data-copy="faqSuggestLabel"></label>
+        <textarea id="faq-suggest-question" name="question" rows="4" maxlength="600" required autofocus aria-describedby="faq-suggest-hint faq-suggest-status"></textarea>
+        <p id="faq-suggest-hint"><span data-copy="faqSuggestHint"></span> <bdi>s3967528@rmit.edu.vn</bdi></p>
+        <p id="faq-suggest-status" role="status"></p>
+        <div class="faq-compose-actions">
+          <button class="button red rounded-action" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-copy="faqSend"></span></button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
+<div id="contact-page" hidden>
+  <section class="wrap page-content mobility-contact" aria-labelledby="mobility-contact-title">
+    <div class="page-heading">
+      <h1 id="mobility-contact-title" data-copy="mobilityContactTitle">Liên hệ Global Mobility</h1>
+      <p data-copy="mobilityContactIntro">Hỗ trợ nhân viên RMIT Vietnam về gia hạn giấy tờ, visa xuất cảnh và chuyến bay hồi hương.</p>
+      <button class="button red rounded-action" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-copy="consultationShortcut">Đặt lịch tư vấn</span></button>
+    </div>
+    <div class="mobility-campuses">
+      <section class="page-panel" aria-labelledby="mobility-saigon">
+        <h2 id="mobility-saigon"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-copy="mobilitySaigon">Cơ sở Nam Sài Gòn</span></h2>
+        <p class="campus-office"><span data-copy="globalExperienceOffice">Văn phòng Global Experience</span> · 1.3.08</p>
+        <p class="mobility-address" data-html="mobilitySaigonAddress">702 Nguyễn Văn Linh, phường Tân Hưng, TP. Hồ Chí Minh</p>
+        <div class="campus-hours">
+          <h3 data-copy="mobilityHours">Giờ làm việc của Global Experience</h3>
+          <p data-copy="globalExperienceHours">Thứ Hai đến thứ Sáu (9:00–17:00)</p>
+        </div>
+      </section>
+      <section class="page-panel" aria-labelledby="mobility-hanoi">
+        <h2 id="mobility-hanoi"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-copy="mobilityHanoi">Cơ sở Hà Nội</span></h2>
+        <p class="campus-office"><span data-copy="globalExperienceOffice">Văn phòng Global Experience</span> · 1.1.006</p>
+        <p class="mobility-address" data-html="mobilityHanoiAddress">Tòa nhà Handi Resco, 521 Kim Mã, phường Giảng Võ, Hà Nội</p>
+        <div class="campus-hours">
+          <h3 data-copy="mobilityHours">Giờ làm việc của Global Experience</h3>
+          <p data-copy="globalExperienceHours">Thứ Hai đến thứ Sáu (9:00–17:00)</p>
+        </div>
+      </section>
+    </div>
+    <div class="mobility-methods">
+      <section class="page-panel" id="contact-details" aria-labelledby="contact-details-title">
+        <h2 id="contact-details-title" data-copy="contactDetailsHeading">Thông tin liên hệ</h2>
+        <ul>
+          <li><span data-copy="consultationDemoRecipient">Email nhận yêu cầu demo</span> · <a id="consultation-recipient" class="staff-portal-link" href="mailto:s3967528@rmit.edu.vn">s3967528@rmit.edu.vn</a></li>
+          <li><span data-copy="mobilitySaigonSwitchboard">Tổng đài Nam Sài Gòn</span> · <a class="staff-portal-link" href="tel:+842837761300">+84 28 3776 1300</a></li>
+          <li><span data-copy="mobilityHanoiSwitchboard">Tổng đài Hà Nội</span> · <a class="staff-portal-link" href="tel:+842437261460">+84 24 3726 1460</a></li>
+        </ul>
+      </section>
+      <section class="page-panel" aria-labelledby="overseas-assistance-title">
+        <h2 id="overseas-assistance-title" data-copy="overseasAssistanceTitle">Hỗ trợ khẩn cấp khi công tác ở nước ngoài</h2>
+        <ul>
+          <li>
+            <span data-copy="overseasAssistanceLine">International SOS (24/7)</span> · <a class="staff-portal-link" href="tel:+61293722468">+61 2 9372 2468</a>
+            <span class="staff-portal-note" data-copy="overseasAssistanceScope">— hỗ trợ y tế và an ninh khi công tác quốc tế theo sắp xếp của RMIT.</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</div>
+<div id="request-status-page" hidden>
+  <section class="wrap page-content page-content-narrow request-status-section" aria-labelledby="request-status-title">
+    <div class="page-heading">
+      <h1 id="request-status-title" data-copy="consultationTrackTitle">Tra cứu yêu cầu tư vấn</h1>
+      <p data-copy="consultationTrackIntro">Nhập mã yêu cầu và email bạn đã dùng để kiểm tra quá trình gửi trong bản demo.</p>
+    </div>
+    <form id="request-status-form" class="consultation-form page-panel" method="post">
+      <div class="consultation-fields">
+        <div class="status-reference-field">
+          <label for="status-reference" data-copy="consultationReference">Mã yêu cầu</label>
+          <input id="status-reference" name="reference" placeholder="GM-…" autocapitalize="characters" spellcheck="false" maxlength="19" aria-describedby="status-reference-hint" required>
+          <p class="consultation-hint" id="status-reference-hint" data-copy="consultationReferenceHint">Mã bắt đầu bằng GM- và nằm trong thông báo tiếp nhận yêu cầu.</p>
+        </div>
+        <label><span data-copy="consultationEmail">Email công việc</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <button class="button red rounded-action" type="submit" data-copy="consultationCheck">Kiểm tra</button>
+      <p id="request-status-message" class="consultation-status" role="status"></p>
+    </form>
+    <section id="request-status-result" class="consultation-draft" aria-labelledby="request-status-result-title" hidden>
+      <h2 id="request-status-result-title" tabindex="-1" data-copy="consultationTrackResult">Trạng thái gửi yêu cầu</h2>
+      <p><strong id="status-result-reference"></strong> · <time id="status-result-date"></time></p>
+      <dl class="request-status-steps">
+        <div><dt data-copy="consultationToTeam">Email yêu cầu demo</dt><dd id="status-team"></dd></div>
+        <div><dt data-copy="consultationReceipt">Email xác nhận cho bạn</dt><dd id="status-confirmation"></dd></div>
+      </dl>
+    </section>
+  </section>
+</div>
+</main>
+<button id="mark-passage" type="button" hidden>
+  <svg aria-hidden="true"><use href="#i-bookmark"/></svg><span></span>
+</button>
+<p id="page-highlight-feedback" class="highlight-toast" role="status"></p>
+<footer class="contact-footer" id="lien-he" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-intro">
+      <h2 id="contact-title"><a href="/contact" data-copy="contactTitle">Liên hệ</a></h2>
+      <p data-copy="contactIntro">Cần hỗ trợ về giấy phép lao động, visa hoặc chuyến bay hồi hương?</p>
+    </div>
+    <section class="contact-staff" aria-labelledby="staff-support">
+      <h3 id="staff-support"><svg aria-hidden="true"><use href="#i-mail"/></svg> Global Mobility</h3>
+      <p data-copy="contactStaff">Trả lời email hướng dẫn của Global Mobility nếu bạn có câu hỏi về hồ sơ. Để yêu cầu hỗ trợ hồi hương, gửi yêu cầu qua Service Connect / People Support.</p>
+    </section>
+    <section class="contact-rmit" aria-labelledby="rmit-contact">
+      <h3 id="rmit-contact">RMIT Vietnam</h3>
+      <ul class="contact-socials">
+        <li><a href="https://www.facebook.com/RMITUniversityVietnam"><svg aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a></li>
+        <li><a href="https://www.linkedin.com/school/rmit-university-vietnam/"><svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/c/RMITUniversityVietnam"><svg aria-hidden="true"><use href="#i-youtube"/></svg> YouTube</a></li>
+        <li><a href="https://www.rmit.edu.vn/vi/lien-he" data-contact-link><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-copy="contactRmit">Liên hệ</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap contact-bottom"><p data-copy="footer">Cẩm nang dành cho nhân viên quốc tế · RMIT Vietnam</p></div>
+</footer>
+<dialog class="consultation-dialog photo-dialog" id="photo-dialog" aria-labelledby="photo-title" data-photo-stage="trial">
+  <div class="consultation-section">
+    <div class="consultation-heading">
+      <h2 id="photo-title" data-copy="photoTitle"></h2>
+      <button class="consultation-close" id="photo-close" type="button" data-label="photoClose" autofocus>×</button>
+      <ol class="photo-stages" role="list">
+        <li id="photo-stage-trial" aria-current="step" tabindex="-1"><span class="photo-stage-number" aria-hidden="true">1</span><span data-copy="photoStageTrial"></span></li>
+        <li id="photo-stage-official" tabindex="-1"><span class="photo-stage-number" aria-hidden="true">2</span><span data-copy="photoStageOfficial"></span></li>
+      </ol>
+    </div>
+    <div class="photo-body" id="photo-body">
+      <div class="photo-workspace">
+        <div class="photo-view" id="photo-view">
+          <div class="photo-frame" id="photo-frame" hidden>
+            <video id="photo-video" autoplay playsinline muted aria-hidden="true"></video>
+            <canvas id="photo-background-preview" width="240" height="360" aria-hidden="true" hidden></canvas>
+            <span class="photo-oval" id="photo-oval" aria-hidden="true"></span>
+            <span class="photo-countdown" id="photo-countdown" role="status" aria-atomic="true" hidden></span>
+            <img id="photo-preview" data-alt="photoPreview" hidden>
+          </div>
+          <div class="photo-preview-guidance">
+            <p class="photo-feedback" id="photo-feedback" role="status" aria-atomic="true"></p>
+            <p class="photo-glasses-hint" data-copy="photoStageTrialGlasses"></p>
+            <p class="photo-stage-hint" data-copy="photoStageTrialHint"></p>
+            <p class="photo-background-status" id="photo-background-status" role="status"></p>
+          </div>
+          <div class="photo-preview-notes">
+            <p class="photo-room-guide" id="photo-room-guide" role="status" hidden></p>
+            <p class="photo-submit-note" data-copy="photoSubmitNote"></p>
+          </div>
+        </div>
+        <div class="photo-live-settings" id="photo-live-settings">
+          <div class="photo-capture-settings">
+            <div class="photo-settings">
+              <label for="photo-format" data-copy="photoFormatLabel"></label>
+              <select id="photo-format">
+                <option value="permit" data-copy="photoPermit"></option>
+                <option value="trc" data-copy="photoTrc"></option>
+                <option value="passport" data-copy="photoPassport"></option>
+              </select>
+            </div>
+            <label class="photo-timer-control" id="photo-timer-control" hidden>
+              <span data-copy="photoTimer"></span>
+              <select id="photo-timer">
+                <option value="0" data-copy="photoTimerOff"></option>
+                <option value="3" data-copy="photoTimerThree"></option>
+                <option value="5" data-copy="photoTimerFive"></option>
+              </select>
+            </label>
+          </div>
+          <p class="photo-passport-note" id="photo-passport-note" hidden>
+            <span data-copy="photoPassportNote"></span>
+            <a class="staff-portal-link" href="https://dichvucong.bocongan.gov.vn/public/linkto/tintuc_chitiet/241" target="_blank" rel="noopener noreferrer" data-copy="photoPassportSource"></a>
+          </p>
+          <section class="photo-advanced" aria-labelledby="photo-advanced-title">
+            <h3 id="photo-advanced-title" data-copy="photoAdvanced"></h3>
+            <div class="photo-advanced-options">
+              <div class="photo-option">
+                <label><span data-copy="photoBackground"></span><input type="checkbox" id="photo-background" role="switch"></label>
+              </div>
+              <div class="photo-option">
+                <label><span data-copy="photoLighting"></span><input type="checkbox" id="photo-lighting" role="switch"></label>
+              </div>
+              <div class="photo-option">
+                <label><span data-copy="photoAutoFrame"></span><input type="checkbox" id="photo-auto-frame" role="switch"></label>
+              </div>
+            </div>
+          </section>
+          <section class="photo-editor" id="photo-editor" aria-labelledby="photo-editor-title">
+            <h3 id="photo-editor-title" data-copy="photoEditor"></h3>
+            <p class="photo-editor-note" id="photo-editor-note" data-copy="photoLiveEditorNote"></p>
+            <div class="photo-editor-controls">
+              <label><span data-copy="photoSmooth"></span><input id="photo-smooth" type="range" min="0" max="100" step="5" value="0"></label>
+              <label><span data-copy="photoUnderEye"></span><input id="photo-under-eye" type="range" min="0" max="100" step="5" value="0"></label>
+              <label><span data-copy="photoBrows"></span><input id="photo-brows" type="range" min="0" max="100" step="5" value="0"></label>
+              <label><span data-copy="photoFreckles"></span><input id="photo-freckles" type="range" min="0" max="100" step="5" value="0"></label>
+              <div class="photo-lip-controls">
+                <fieldset class="photo-lip-colours" id="photo-lip-color">
+                  <legend data-copy="photoLipColor"></legend>
+                  <div class="photo-lip-swatches">
+                    <label><input type="radio" name="photo-lip" value="" data-label="photoLipDefault" checked></label>
+                    <label><input type="radio" name="photo-lip" value="#a85568" data-label="photoLipRose" style="--lip-swatch:#a85568"></label>
+                    <label><input type="radio" name="photo-lip" value="#b65e51" data-label="photoLipCoral" style="--lip-swatch:#b65e51"></label>
+                    <label><input type="radio" name="photo-lip" value="#84465d" data-label="photoLipPlum" style="--lip-swatch:#84465d"></label>
+                    <label><input type="radio" name="photo-lip" value="#ac3f4a" data-label="photoLipRed" style="--lip-swatch:#ac3f4a"></label>
+                  </div>
+                </fieldset>
+                <label class="photo-lip-intensity">
+                  <span data-copy="photoLipIntensity"></span>
+                  <input id="photo-lip-intensity" type="range" min="0" max="100" step="5" value="70" disabled>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="photo-review-note" id="photo-review-note" role="status" hidden></p>
+    </div>
+    <div class="photo-footer">
+      <p class="photo-preparation" id="photo-preparation" role="status" hidden></p>
+      <p class="photo-preparation" id="photo-timer-status" role="status" hidden></p>
+      <p class="photo-preparation" id="photo-edit-status" role="status" hidden></p>
+      <div class="consultation-actions photo-actions">
+        <button class="button red rounded-action" type="button" id="photo-start" data-copy="photoStart"></button>
+        <button class="button red rounded-action" type="button" id="photo-next-stage" data-copy="photoNextStage" hidden></button>
+        <button class="button red rounded-action" type="button" id="photo-capture" data-copy="photoCapture" hidden></button>
+        <button class="button rounded-action photo-secondary-action" type="button" id="photo-prev-stage" data-copy="photoPrevStage" hidden></button>
+        <button class="staff-portal-link" type="button" id="photo-cancel-timer" data-copy="photoCancelTimer" hidden></button>
+        <a class="button red rounded-action" id="photo-download" data-copy="photoDownload" hidden></a>
+        <button class="staff-portal-link" type="button" id="photo-retake" data-copy="photoRetake" hidden></button>
+      </div>
+      <p class="photo-privacy" data-copy="photoPrivacy"></p>
+    </div>
+  </div>
+</dialog>
+<dialog class="consultation-dialog" id="consultation-dialog" aria-labelledby="consultation-title">
+  <div class="consultation-section">
+    <div class="consultation-heading">
+      <h2 id="consultation-title" data-copy="consultationTitle">Yêu cầu tư vấn</h2>
+      <button class="consultation-close" type="button" data-label="consultationClose" aria-label="Đóng form tư vấn" autofocus>×</button>
+    </div>
+    <p id="consultation-intro" data-copy="consultationDirectIntro">Gửi yêu cầu tới hộp thư demo và nhận email xác nhận gửi.</p>
+    <form class="consultation-form" id="consultation-form" method="post" aria-describedby="consultation-intro">
+      <div class="consultation-fields">
+        <label><span data-copy="consultationName">Họ và tên</span><input name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required></label>
+        <label><span data-copy="consultationEmail">Email công việc</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <fieldset>
+        <legend data-copy="consultationTopic">Nội dung tư vấn</legend>
+        <div class="consultation-topics">
+          <label><input type="radio" name="topic" value="renew" required><span data-copy="contactRenew">Gia hạn giấy phép lao động, visa hoặc TRC</span></label>
+          <label><input type="radio" name="topic" value="exit" required><span data-copy="contactRepatriation">Visa xuất cảnh hoặc chuyến bay hồi hương</span></label>
+        </div>
+      </fieldset>
+      <div class="consultation-fields">
+        <label><span data-copy="consultationDate">Ngày mong muốn (không bắt buộc)</span><input name="date" type="date"></label>
+      </div>
+      <div class="consultation-extra" id="consultation-extra" hidden>
+        <label for="consultation-details" data-copy="consultationDetails">Mô tả vấn đề</label>
+        <textarea id="consultation-details" name="details" rows="4" maxlength="2000" aria-describedby="consultation-details-hint"></textarea>
+        <p class="consultation-hint" id="consultation-details-hint" data-copy="consultationDetailsHint">Cho biết bạn đang vướng ở bước nào và có hạn nào sắp tới.</p>
+        <label for="consultation-image" data-copy="consultationImage">Đính kèm ảnh (không bắt buộc)</label>
+        <input id="consultation-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="consultation-image-hint">
+        <p class="consultation-hint" id="consultation-image-hint" data-copy="consultationImageHint">Một ảnh JPG, PNG hoặc WebP, tối đa 3 MB. Hãy che thông tin cá nhân trong ảnh.</p>
+        <button class="staff-portal-link consultation-remove-image" id="consultation-remove-image" type="button" data-copy="consultationRemoveImage" hidden>Gỡ ảnh</button>
+      </div>
+      <div class="consultation-actions">
+        <button id="consultation-submit" class="button red rounded-action" type="submit" data-copy="consultationSend" disabled>Gửi yêu cầu</button>
+      </div>
+      <p id="consultation-submit-status" class="consultation-status" role="status"></p>
+    </form>
+    <div id="consultation-received" class="consultation-draft" hidden>
+      <h3 id="consultation-received-title" tabindex="-1" data-copy="consultationReceived">Đã tiếp nhận yêu cầu</h3>
+      <p data-copy="consultationReceivedNote">Email đang được xử lý. Giữ mã này để kiểm tra quá trình gửi.</p>
+      <p class="consultation-inbox-note" data-copy="consultationInboxNote">Vui lòng kiểm tra hộp thư đến để xem email xác nhận. Nếu chưa thấy, hãy kiểm tra thư rác.</p>
+      <p><span data-copy="consultationReference">Mã yêu cầu</span> · <strong id="consultation-reference"></strong></p>
+      <a id="consultation-received-link" class="staff-portal-link" href="/status" data-copy="consultationTrack">Tra cứu trạng thái</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="film" aria-labelledby="film-heading"><div class="film-head"><h2 id="film-heading" data-copy="filmHeading">Hành trình cùng Global Mobility</h2><button class="close" data-label="close" aria-label="Đóng hoạt hình">×</button></div><div id="stage" class="stage"><div id="scene-art" aria-hidden="true"></div><div class="stage-text"><small id="chapter"></small><h3 id="scene-title"></h3></div></div><p id="caption" lang="en"></p><div class="film-controls"><button id="play-toggle"></button><button id="replay" data-copy="replay">Phát lại</button><input id="seek" data-label="seek" type="range" min="0" value="0" step=".1" aria-label="Vị trí phát"><span id="time"></span><button id="mute" aria-pressed="false">Tắt tiếng</button></div><audio id="voice" preload="metadata" src="/narration.mp3"></audio></dialog>
+</body></html>
