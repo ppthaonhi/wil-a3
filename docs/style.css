@@ -117,12 +117,16 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
     font-size: 12px;
   }
 }
+@media (pointer: coarse) {
+  .language button { min-width: 44px; min-height: 44px; }
+}
 @media (max-width: 384px) {
   .site-nav { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr); }
-  .header-tools { gap: 6px; }
-  .language { padding: 2px; }
-  .language button { min-width: 30px; }
-  .header-track { display: none; }
+  .masthead-inner { width: calc(100% - 16px); column-gap: 4px; }
+  .brand img { width: 68px; object-fit: contain; }
+  .header-tools { gap: 4px; }
+  .header-plan { padding-inline: 8px; gap: 4px; }
+  .language { gap: 0; padding: 1px; }
 }
 
 .nav-target{scroll-margin-top:24px}

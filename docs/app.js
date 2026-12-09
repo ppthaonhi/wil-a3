@@ -110,12 +110,15 @@ function readPlanDraft(state) {
   catch { return null; }
 }
 
-let language = 'vi';
-try {
-  if (localStorage.getItem('mobility-language') === 'en') language = 'en';
-} catch {
-  // The switch still works when storage is unavailable.
+function preferredLanguage(fallback = 'en') {
+  try {
+    return localStorage.getItem('mobility-language') === 'vi' ? 'vi' : 'en';
+  } catch {
+    return fallback;
+  }
 }
+
+let language = preferredLanguage();
 const copy = () => ui[language];
 const pageUrl = new URL(location.href);
 const isContact = pageUrl.searchParams.get('page') === 'contact';
@@ -3309,13 +3312,12 @@ function revealDestination() {
       }
     }
     if (note && note.page === currentHighlightPage()) {
-      if (language !== note.lang) { language = note.lang; renderLanguage(); }
       const section = document.getElementById(note.section);
       const anchor = document.getElementById(note.anchor);
       openContainingDetails(anchor || section);
       if (section && !section.contains(anchor)) openContainingDetails(section);
       faqHighlighter.refresh();
-      return document.querySelector(`mark[data-highlight="${note.id}"]`) || anchor || activeContent;
+      return document.querySelector(`mark[data-highlight="${note.id}"]`) || anchor || section || activeContent;
     }
   }
   if (isContact && id === 'consultation') {
@@ -3327,10 +3329,6 @@ function revealDestination() {
     const number = link?.[1];
     const entry = faqById.get(Number(number));
     if (entry) {
-      if (link[2] && language !== link[2]) {
-        language = link[2];
-        renderLanguage();
-      }
       faqTopicSelect.value = entry.topic;
       renderFaqQuestions(number);
       renderFaqAnswer();
@@ -4421,17 +4419,24 @@ document.querySelectorAll('[data-lang]').forEach(button => {
   button.addEventListener('click', () => {
     if (language === button.dataset.lang) return;
     language = button.dataset.lang;
-    if (location.hash.startsWith('#highlight-site-')) history.replaceState(history.state, '', location.pathname + location.search);
-    if (isFaq && faqHighlightId.test(location.hash.slice(5))) {
-      history.replaceState(history.state, '', '#faq-' + faqQuestionSelect.value);
-    }
     try {
       localStorage.setItem('mobility-language', language);
     } catch {
       // The current page can still switch languages.
     }
     renderLanguage();
+    if (location.hash.startsWith('#highlight-site-') || (isFaq && faqHighlightId.test(location.hash.slice(5)))) {
+      revealDestination()?.scrollIntoView();
+    }
   });
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  const preference = preferredLanguage(language);
+  if (preference !== language) {
+    language = preference;
+    renderLanguage();
+  }
 });
 renderLanguage();
 // Restore a linked question and its bookmark before the first paint.
