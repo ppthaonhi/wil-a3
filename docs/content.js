@@ -136,7 +136,7 @@ const checklistSources = {
     url: '#gia-han-clinics', vi: 'Địa chỉ khám sức khỏe', en: 'Work permit health check locations'
   },
   clinicContact: {
-    url: '/contact#lien-he',
+    url: '?page=contact#lien-he',
     vi: 'Hỏi Global Mobility về danh sách phòng khám',
     en: 'Ask Global Mobility for the clinic list'
   },
@@ -151,12 +151,12 @@ const checklistSources = {
     en: 'Public Service Portal · Vietnamese passport photos'
   },
   photoTools: {
-    url: '/?page=dashboard#gia-han-photo-tools',
+    url: '?page=dashboard#gia-han-photo-tools',
     vi: 'Mở công cụ chụp ảnh',
     en: 'Open the photo tool'
   },
   familyFaq: {
-    url: '/?page=faq#faq-4',
+    url: '?page=faq#faq-4',
     vi: 'Hỏi đáp về người phụ thuộc',
     en: 'FAQ on eligible dependants'
   }
@@ -200,7 +200,7 @@ const discoverySources = {
     vi: 'Cục Quản lý xuất nhập cảnh · Tra cứu và liên hệ', en: 'Immigration Department · Check status and contact details'
   },
   flight: {
-    url: '/?page=faq#faq-2',
+    url: '?page=faq#faq-2',
     vi: 'Hỏi đáp · Điều kiện được hỗ trợ vé hồi hương', en: 'FAQ · Eligibility for a repatriation flight'
   },
   fv: {
@@ -630,7 +630,7 @@ const guideChecklists = {
 const guidePlanningCopy = {
   vi: {
     title: 'Lịch & mốc thời gian',
-    introduction: 'Chọn một ngày để xem hoặc đặt mốc hồ sơ.',
+    introduction: 'Chọn ngày để xem hoặc thêm sự kiện.',
     renew: {
       hint: 'Ngày trên giấy phép giúp bạn biết khi nào cần chuẩn bị hồ sơ.',
       fields: [
@@ -648,17 +648,26 @@ const guidePlanningCopy = {
         ['documentsDue', 'Hạn gửi hồ sơ theo email Global Mobility']
       ]
     },
-    editDates: 'Thêm hoặc sửa mốc khác',
+    editDates: 'Thêm hoặc sửa mốc ngày',
     localSave: 'Ngày và tiến độ chuẩn bị được lưu trong trình duyệt này.',
     calendar: {
       previous: 'Tháng trước', next: 'Tháng sau', today: 'Hôm nay',
-      monthList: 'Các mốc trong tháng', showMonth: 'Xem cả tháng',
-      emptyMonth: 'Chưa có mốc trong tháng này.',
-      emptyDay: 'Chưa có mốc vào ngày này.',
+      monthList: 'Sự kiện trong tháng', showMonth: 'Xem cả tháng',
+      add: 'Thêm sự kiện', edit: 'Sửa sự kiện', save: 'Lưu sự kiện', cancel: 'Hủy', remove: 'Xóa khỏi lịch…',
+      title: 'Tên sự kiện', date: 'Ngày', time: 'Giờ bắt đầu (Việt Nam)', category: 'Phân loại',
+      categories: { document: 'Giấy tờ', deadline: 'Hạn chót', appointment: 'Lịch hẹn', travel: 'Đi lại', personal: 'Cá nhân' },
+      selected: 'Đang chọn', exportLabel: 'Thêm vào lịch', milestoneSettings: 'Đặt mốc hồ sơ cho ngày này',
+      deleteTitle: 'Xóa sự kiện khỏi lịch?', confirmRemove: 'Xóa khỏi lịch', keep: 'Giữ sự kiện',
+      sourceHint: 'Tên và ngày lấy từ mốc hồ sơ hoặc kế hoạch đã lưu. Bạn có thể đổi giờ nhắc và phân loại tại đây.',
+      sourceRemove: 'Bạn vẫn có thể xem mốc gốc trong hồ sơ hoặc kế hoạch đã lưu.',
+      saved: 'Đã lưu sự kiện.', removed: 'Đã xóa sự kiện khỏi lịch.', saveError: 'Chưa lưu được thay đổi. Kiểm tra quyền lưu trữ của trình duyệt rồi thử lại.',
+      missing: 'Sự kiện này đã được xóa hoặc thay đổi ở tab khác.', titleNeeded: 'Nhập tên cho sự kiện.',
+      emptyMonth: 'Chưa có sự kiện trong tháng này.',
+      emptyDay: 'Chưa có sự kiện vào ngày này.',
       setDate: 'Dùng ngày này cho', chooseDateType: 'Chọn một mốc', saveDate: 'Lưu mốc',
-      eventCount: count => `${count} mốc`,
-      addReminder: (provider, title) => `Thêm mốc ${title} vào ${provider}`,
-      reminderNote: 'Lời nhắc mở sẵn lúc 08:30–09:30 (giờ Việt Nam). Chọn Lưu trong Outlook hoặc Google Calendar.',
+      eventCount: count => `${count} sự kiện`,
+      addReminder: (provider, title) => `Thêm sự kiện ${title} vào ${provider}`,
+      reminderNote: 'Lời nhắc kéo dài một giờ theo giờ Việt Nam.',
       reminderDescription: 'Mốc trong kế hoạch cá nhân Global Mobility của bạn. Xác nhận các hạn và hướng dẫn hồ sơ với Global Mobility.',
       events: {
         permitExpiry: 'Giấy phép lao động hết hạn', filingStart: 'Ngày có thể bắt đầu nộp hồ sơ gia hạn',
@@ -676,6 +685,8 @@ const guidePlanningCopy = {
         departure: ['Giấy tờ xuất cảnh', 'Đối chiếu danh sách với hướng dẫn Global Mobility gửi cho bạn.'],
         family: ['Giấy tờ cho người phụ thuộc', 'Chuẩn bị nếu có người đi cùng và Global Mobility yêu cầu.']
       },
+      completed: 'Đã hoàn thành', viewCompleted: 'Xem mục đã hoàn thành',
+      undoHint: 'Bỏ tích để đưa giấy tờ về nhóm cần chuẩn bị.', allReady: 'Bạn đã chuẩn bị đủ giấy tờ trong danh sách này.',
       ready: 'Đã chuẩn bị', requirements: 'Xem yêu cầu',
       progress: (ready, total) => `Đã chuẩn bị ${ready}/${total} mục`
     },
@@ -692,7 +703,7 @@ const guidePlanningCopy = {
   },
   en: {
     title: 'Calendar and key dates',
-    introduction: 'Select a date to view or set a milestone.',
+    introduction: 'Select a day to view or add an event.',
     renew: {
       hint: 'Use the expiry date on your work permit to plan when to prepare your documents.',
       fields: [
@@ -710,17 +721,26 @@ const guidePlanningCopy = {
         ['documentsDue', 'Document deadline from your Global Mobility email']
       ]
     },
-    editDates: 'Add or edit other dates',
+    editDates: 'Add or edit dates',
     localSave: 'Your dates and checklist progress are saved in this browser.',
     calendar: {
       previous: 'Previous month', next: 'Next month', today: 'Today',
-      monthList: 'This month’s milestones', showMonth: 'Show the whole month',
-      emptyMonth: 'No milestones this month.',
-      emptyDay: 'No milestones on this date.',
+      monthList: 'Events this month', showMonth: 'Show the whole month',
+      add: 'Add event', edit: 'Edit event', save: 'Save event', cancel: 'Cancel', remove: 'Remove from calendar…',
+      title: 'Event name', date: 'Date', time: 'Start time (Vietnam)', category: 'Category',
+      categories: { document: 'Documents', deadline: 'Deadline', appointment: 'Appointment', travel: 'Travel', personal: 'Personal' },
+      selected: 'Selected', exportLabel: 'Add to calendar', milestoneSettings: 'Set a document milestone for this date',
+      deleteTitle: 'Remove this event from your calendar?', confirmRemove: 'Remove from calendar', keep: 'Keep event',
+      sourceHint: 'The name and date come from your key dates or saved plan. You can change the reminder time and category here.',
+      sourceRemove: 'The original milestone stays in your key dates or saved plan.',
+      saved: 'Event saved.', removed: 'Event removed from this calendar.', saveError: 'Changes could not be saved. Check your browser’s storage permissions and try again.',
+      missing: 'This event was removed or changed in another tab.', titleNeeded: 'Enter a name for the event.',
+      emptyMonth: 'No events this month.',
+      emptyDay: 'No events on this date.',
       setDate: 'Use this date for', chooseDateType: 'Choose a milestone', saveDate: 'Save milestone',
-      eventCount: count => `${count} ${count === 1 ? 'milestone' : 'milestones'}`,
+      eventCount: count => `${count} ${count === 1 ? 'event' : 'events'}`,
       addReminder: (provider, title) => `Add ${title} to ${provider}`,
-      reminderNote: 'Reminders open at 08:30–09:30 Vietnam time. Select Save in Outlook or Google Calendar.',
+      reminderNote: 'Reminders last one hour, in Vietnam time.',
       reminderDescription: 'A milestone in your personal Global Mobility plan. Confirm document requirements and deadlines with Global Mobility.',
       events: {
         permitExpiry: 'Work permit expires', filingStart: 'Earliest date to file for renewal',
@@ -738,6 +758,8 @@ const guidePlanningCopy = {
         departure: ['Departure documents', 'Check this list against the instructions from Global Mobility.'],
         family: ['Dependant documents', 'Prepare these if people are travelling with you and Global Mobility requests them.']
       },
+      completed: 'Completed', viewCompleted: 'View completed items',
+      undoHint: 'Uncheck a document to move it back to its group.', allReady: 'Every document on this checklist is ready.',
       ready: 'Ready', requirements: 'View requirements',
       progress: (ready, total) => `${ready} of ${total} items ready`
     },
@@ -941,15 +963,17 @@ const ui = {
   vi: {
     skip: 'Bỏ qua điều hướng', navDashboard: 'Bảng theo dõi', navDiscover: 'Khám phá', navForum: 'Hỏi đáp', navStatus: 'Tra cứu',
     discoverIntro: 'Chọn hướng dẫn để xem các bước, giấy tờ cần chuẩn bị và các mốc trên lịch.',
-    dashboardTopics: 'Chọn thủ tục', dashboardDataTitle: 'Dữ liệu của bạn',
-    dashboardDataScope: 'Bạn có thể xóa dữ liệu của cả hai thủ tục đã lưu trong trình duyệt này. Global Mobility quản lý riêng các yêu cầu tư vấn đã gửi.',
-    dashboardDelete: 'Xóa toàn bộ dữ liệu đã lưu', dashboardDeleteTitle: 'Xóa dữ liệu của cả hai thủ tục?',
-    dashboardDeleteWarning: 'Mọi kế hoạch, bản nháp, ngày trên lịch, tiến độ giấy tờ và đoạn đã đánh dấu trong trình duyệt này sẽ bị xóa vĩnh viễn. Bạn không thể khôi phục chúng.',
+    dashboardTopics: 'Chọn thủ tục', dashboardDataSettings: 'Dữ liệu đã lưu', dashboardDataBack: 'Về bảng theo dõi',
+    dashboardDataScope: 'Trình duyệt này lưu kế hoạch, lịch và tiến độ giấy tờ của cả hai thủ tục. Bản nháp và các đoạn bạn đánh dấu cũng được lưu tại đây. Global Mobility quản lý riêng các yêu cầu tư vấn đã gửi.',
+    dashboardSaveProgress: 'Lưu tiến độ', dashboardProgressSaved: 'Đã lưu tiến độ giấy tờ và các ngày trên lịch của thủ tục này trong trình duyệt.',
+    dashboardSaveFailed: 'Chưa lưu được tiến độ. Kiểm tra quyền lưu trữ của trình duyệt rồi thử lại.',
+    dashboardDelete: 'Xóa dữ liệu đã lưu…', dashboardDeleteTitle: 'Xóa dữ liệu của cả hai thủ tục?',
+    dashboardDeleteWarning: 'Mọi kế hoạch, bản nháp, sự kiện và ngày trên lịch, tiến độ giấy tờ và đoạn đã đánh dấu trong trình duyệt này sẽ bị xóa vĩnh viễn. Global Mobility quản lý riêng các yêu cầu tư vấn đã gửi.',
     dashboardKeep: 'Giữ dữ liệu', dashboardConfirmDelete: 'Xóa vĩnh viễn',
     dashboardDeleted: 'Đã xóa dữ liệu đã lưu của cả hai thủ tục.', dashboardDeleteFailed: 'Chưa xóa hết dữ liệu. Kiểm tra quyền lưu trữ của trình duyệt rồi thử lại.',
     dashboardIntro: 'Theo dõi tiến độ chuẩn bị, các mốc sắp tới và kế hoạch đã lưu trên trình duyệt này.',
-    dashboardProgress: 'Giấy tờ cần chuẩn bị', dashboardDates: 'Mốc sắp tới', dashboardPlan: 'Kế hoạch đã lưu',
-    dashboardNoDates: 'Thêm hạn giấy tờ hoặc ngày đi vào lịch để theo dõi tại đây.',
+    dashboardProgress: 'Giấy tờ cần chuẩn bị', dashboardDates: 'Mốc gần nhất', dashboardPlan: 'Kế hoạch đã lưu',
+    dashboardNoDates: 'Chưa có mốc sắp tới.',
     dashboardMoreDates: n => `Xem thêm ${n} mốc`, dashboardRenewDates: 'Lịch gia hạn', dashboardExitDates: 'Lịch xuất cảnh',
     dashboardStartPlan: 'Tạo kế hoạch', dashboardNoPlan: 'Bạn có thể tạo và lưu kế hoạch từ Plan with AI.', dashboardOpenPlan: 'Mở kế hoạch đã lưu',
     tlOwn: 'Việc riêng của bạn', tlAdd: 'Thêm việc', tlRemove: 'Xóa việc', tlStart: 'Ngày bắt đầu chuẩn bị', tlExtra: 'Bạn muốn chuẩn bị thêm gì?', tlTitle: 'Lịch trình của bạn', tlNote: 'Bạn có thể đổi ngày nhắc và đánh dấu từng việc đã xong. Hạn nộp hồ sơ theo email của Global Mobility.', tlCalendar: 'Thêm vào lịch (.ics)', tlExcel: 'Tải Excel (.xlsx)', tlDate: 'Ngày nhắc', tlTask: 'Việc cần làm', tlDetails: 'Hướng dẫn', tlStatus: 'Trạng thái', tlDone: 'Đã xong', tlPending: 'Chưa xong', tlProgress: (n,m) => `${n}/${m} việc đã xong`, tlAi: 'Gợi ý từ AI', tlWorking: 'AI đang điều chỉnh hướng dẫn theo lịch trình…', tlBasis: 'Hướng dẫn theo tài liệu Global Mobility.', tlOpenSaved: 'Xem trên bảng theo dõi', tlUntil: 'Mốc đã chọn', tlOld: 'Kế hoạch đã lưu', planDateTrc: 'Hạn thẻ tạm trú',
@@ -1041,6 +1065,7 @@ const ui = {
     faqSuggestHint: 'Câu hỏi của bạn sẽ được gửi đến', faqSend: 'Gửi đề xuất',
     faqSuggestRequired: 'Hãy viết câu hỏi của bạn.', faqSuggestPunctuation: 'Thêm dấu hỏi (?) ở cuối câu rồi gửi nhé.',
     faqSending: 'Đang gửi…', faqSent: 'Đã gửi đề xuất của bạn. Cảm ơn bạn!',
+    onlineServiceClosed: 'Dịch vụ gửi và tra cứu yêu cầu trực tuyến hiện chưa mở trên trang này.',
     faqSendError: 'Chưa gửi được đề xuất. Câu hỏi vẫn ở đây để bạn thử lại.',
     faqSendLimited: 'Đang có nhiều đề xuất. Bạn thử gửi lại sau ít phút nhé.',
     workflow: 'Quy trình đăng ký chuyến bay hồi hương (cần đăng nhập RMIT) ↗', footer: 'Cẩm nang dành cho nhân viên quốc tế · RMIT Vietnam',
@@ -1161,15 +1186,17 @@ const ui = {
   en: {
     skip: 'Skip to content', navDashboard: 'Dashboard', navDiscover: 'Discover', navForum: 'Forum', navStatus: 'Track request',
     discoverIntro: 'Choose a guide for the steps, documents and key dates.',
-    dashboardTopics: 'Choose a procedure', dashboardDataTitle: 'Your data',
-    dashboardDataScope: 'You can delete the data saved for both procedures in this browser. Global Mobility manages submitted consultation requests separately.',
-    dashboardDelete: 'Delete all saved data', dashboardDeleteTitle: 'Delete data for both procedures?',
-    dashboardDeleteWarning: 'All plans, drafts, calendar dates, checklist progress and marked passages in this browser will be permanently deleted. This cannot be undone.',
+    dashboardTopics: 'Choose a procedure', dashboardDataSettings: 'Saved data', dashboardDataBack: 'Back to Dashboard',
+    dashboardDataScope: 'This browser stores your plans, dates and checklist progress for both procedures. It also saves drafts and highlighted passages. Global Mobility keeps submitted consultation requests separately.',
+    dashboardSaveProgress: 'Save progress', dashboardProgressSaved: 'Checklist progress and calendar dates for this procedure are saved in this browser.',
+    dashboardSaveFailed: 'Your progress could not be saved. Check your browser’s storage permissions and try again.',
+    dashboardDelete: 'Delete saved data…', dashboardDeleteTitle: 'Delete data for both procedures?',
+    dashboardDeleteWarning: 'All plans, drafts, calendar events and dates, checklist progress and marked passages in this browser will be permanently deleted. Global Mobility keeps submitted consultation requests separately.',
     dashboardKeep: 'Keep my data', dashboardConfirmDelete: 'Delete permanently',
     dashboardDeleted: 'Saved data for both procedures has been deleted.', dashboardDeleteFailed: 'Some data could not be deleted. Check your browser’s storage permissions and try again.',
     dashboardIntro: 'See your document progress, upcoming dates and saved plan in this browser.',
-    dashboardProgress: 'Document checklists', dashboardDates: 'Upcoming dates', dashboardPlan: 'Saved plan',
-    dashboardNoDates: 'Add a deadline or travel date to see it here.',
+    dashboardProgress: 'Document checklist', dashboardDates: 'Next key date', dashboardPlan: 'Saved plan',
+    dashboardNoDates: 'No upcoming dates yet.',
     dashboardMoreDates: n => `Show ${n} more ${n === 1 ? 'date' : 'dates'}`, dashboardRenewDates: 'Renewal calendar', dashboardExitDates: 'Departure calendar',
     dashboardStartPlan: 'Create a plan', dashboardNoPlan: 'Create and save a plan with Plan with AI.', dashboardOpenPlan: 'Open saved plan',
     tlOwn: 'Your own task', tlAdd: 'Add task', tlRemove: 'Remove task', tlStart: 'Start preparing', tlExtra: 'What else would you like to include?', tlTitle: 'Your timeline', tlNote: 'Move a reminder or tick off a task as you go. Use your Global Mobility email for submission deadlines.', tlCalendar: 'Add to calendar (.ics)', tlExcel: 'Download Excel (.xlsx)', tlDate: 'Reminder date', tlTask: 'Task', tlDetails: 'Instructions', tlStatus: 'Status', tlDone: 'Done', tlPending: 'To do', tlProgress: (n,m) => `${n} of ${m} tasks done`, tlAi: 'AI guidance', tlWorking: 'AI is tailoring the instructions to your timeline…', tlBasis: 'Based on the Global Mobility guides.', tlOpenSaved: 'View on Dashboard', tlUntil: 'Selected milestone', tlOld: 'Saved plan', planDateTrc: 'TRC expiry',
@@ -1261,6 +1288,7 @@ const ui = {
     faqSuggestHint: 'Your question will be emailed to', faqSend: 'Send suggestion',
     faqSuggestRequired: 'Write your question first.', faqSuggestPunctuation: 'Add a question mark (?) at the end of your question.',
     faqSending: 'Sending…', faqSent: 'Your suggestion was sent. Thank you!',
+    onlineServiceClosed: 'Online submissions and request tracking are currently unavailable on this site.',
     faqSendError: 'Your suggestion could not be sent. Your question is here so you can try again.',
     faqSendLimited: 'Several suggestions have just been sent. Try again in a few minutes.',
     workflow: 'Repatriation flight workflow (RMIT sign-in required) ↗', footer: 'Guide for international staff · RMIT Vietnam',
@@ -1383,25 +1411,151 @@ const englishScenes = [
   'Check your eligibility', 'Send your paperwork', 'Arrange your flight', 'Wait for your exit visa', 'Ready to leave'
 ];
 
-const vietnameseCaptions = [
-  'Alex sắp kết thúc một ngày làm việc bận rộn thì nhận được email nhắc gia hạn.',
-  'Alex kiểm tra hạn giấy phép lao động, visa hoặc thẻ tạm trú và hộ chiếu, rồi báo Global Mobility về lịch đi lại sắp tới.',
-  'Alex chuẩn bị hộ chiếu, thẻ tạm trú, ảnh, xác nhận địa chỉ và giấy khám sức khỏe hoặc lý lịch tư pháp nếu được yêu cầu.',
-  'Người thân có thể cần giấy tờ bổ sung. Gửi đủ hồ sơ đúng hạn giúp tránh chậm trễ.',
-  'Global Mobility kiểm tra giấy tờ và nộp hồ sơ gia hạn giấy phép lao động trước.',
-  'Cơ quan xử lý thường có 5 ngày làm việc để quyết định sau khi nhận đủ hồ sơ.',
-  'Tiếp theo, Global Mobility yêu cầu hộ chiếu để làm visa hoặc thẻ tạm trú, nộp trực tuyến rồi nộp trực tiếp.',
-  'Thủ tục thông thường mất khoảng 5 ngày làm việc từ khi nhận đủ hồ sơ, chưa kể thời gian chuẩn bị. Tạm dừng đi lại trong lúc xử lý.',
-  'Sau khi hồ sơ được duyệt, Global Mobility báo cho Alex thời gian nhận hộ chiếu và giấy tờ mới.',
-  'Tiếp theo là Jordan, người sắp kết thúc công việc tại RMIT Vietnam.',
-  'Global Mobility gửi email cho nhân viên đủ điều kiện. Nếu tự nghỉ việc, bạn cần làm việc ít nhất 12 tháng để đủ điều kiện.',
-  'Jordan gửi sớm hộ chiếu, thẻ tạm trú, biểu mẫu, đăng ký tạm trú và giấy tờ người phụ thuộc theo yêu cầu.',
-  'Global Mobility sắp xếp chuyến bay phổ thông một chiều về nước cho nhân viên đủ điều kiện và người phụ thuộc trực tiếp đã được duyệt.',
-  'Nhóm đặt vé qua nhà cung cấp của RMIT. Hãy hỏi nhóm trước khi mua vé.',
-  'Global Mobility chuẩn bị và nộp hồ sơ visa xuất cảnh. Hỏi nhóm về thời gian xử lý trước khi chốt ngày đi.',
-  'Trong lúc hộ chiếu đang được xử lý, hãy tạm dừng mọi chuyến đi nội địa và quốc tế.',
-  'Sau khi visa xuất cảnh được duyệt, Jordan nhận lại hộ chiếu, và bay trước khi visa hết hạn, trong vòng 15 ngày kể từ ngày kết thúc công việc.',
-  'Cảm ơn bạn đã đóng góp cho RMIT Vietnam. Chúc bạn có chuyến đi an toàn.'
+const filmCues = [
+  {
+    "start": 0.0,
+    "chapter": "01 · Gia hạn",
+    "title": "Email nhắc gia hạn",
+    "icon": "mail",
+    "en": "Alex is wrapping up a busy day when a renewal email arrives.",
+    "vi": "Alex sắp kết thúc một ngày làm việc bận rộn thì nhận được email nhắc gia hạn."
+  },
+  {
+    "start": 3.72,
+    "chapter": "01 · Gia hạn",
+    "title": "Email nhắc gia hạn",
+    "icon": "mail",
+    "en": "Alex checks the work permit, visa or residence card, and passport expiry dates, then tells Global Mobility about upcoming travel.",
+    "vi": "Alex kiểm tra hạn giấy phép lao động, visa hoặc thẻ tạm trú và hộ chiếu, rồi báo Global Mobility về lịch đi lại sắp tới."
+  },
+  {
+    "start": 12.683,
+    "chapter": "01 · Gia hạn",
+    "title": "Chuẩn bị giấy tờ",
+    "icon": "file",
+    "en": "Alex gathers the passport, current residence card, photo, address confirmation, and any requested health or police checks.",
+    "vi": "Alex chuẩn bị hộ chiếu, thẻ tạm trú, ảnh, xác nhận địa chỉ và giấy khám sức khỏe hoặc lý lịch tư pháp nếu được yêu cầu."
+  },
+  {
+    "start": 20.884,
+    "chapter": "01 · Gia hạn",
+    "title": "Chuẩn bị giấy tờ",
+    "icon": "file",
+    "en": "Family members may need supporting documents too. Sending everything by the deadline helps prevent delays.",
+    "vi": "Người thân có thể cần giấy tờ bổ sung. Gửi đủ hồ sơ đúng hạn giúp tránh chậm trễ."
+  },
+  {
+    "start": 27.408,
+    "chapter": "01 · Gia hạn",
+    "title": "Giấy phép lao động trước",
+    "icon": "clock",
+    "en": "Global Mobility reviews the documents and submits the work permit renewal first.",
+    "vi": "Global Mobility kiểm tra giấy tờ và nộp hồ sơ gia hạn giấy phép lao động trước."
+  },
+  {
+    "start": 32.613,
+    "chapter": "01 · Gia hạn",
+    "title": "Giấy phép lao động trước",
+    "icon": "clock",
+    "en": "The authority generally has five working days for that decision once it receives a complete application.",
+    "vi": "Cơ quan xử lý thường có 5 ngày làm việc để quyết định sau khi nhận đủ hồ sơ."
+  },
+  {
+    "start": 39.015,
+    "chapter": "01 · Gia hạn",
+    "title": "Nộp visa hoặc TRC",
+    "icon": "pass",
+    "en": "Next, Global Mobility requests the passport for the visa or residence card, files online, then submits in person.",
+    "vi": "Tiếp theo, Global Mobility yêu cầu hộ chiếu để làm visa hoặc thẻ tạm trú, nộp trực tuyến rồi nộp trực tiếp."
+  },
+  {
+    "start": 46.753,
+    "chapter": "01 · Gia hạn",
+    "title": "Nộp visa hoặc TRC",
+    "icon": "pass",
+    "en": "Allow about five working days for standard processing once the file is complete, plus time to prepare. Pause travel while it is processed.",
+    "vi": "Thủ tục thông thường mất khoảng 5 ngày làm việc từ khi nhận đủ hồ sơ, chưa kể thời gian chuẩn bị. Tạm dừng đi lại trong lúc xử lý."
+  },
+  {
+    "start": 54.648,
+    "chapter": "01 · Gia hạn",
+    "title": "Nhận lại giấy tờ",
+    "icon": "check",
+    "en": "When approved, Global Mobility tells Alex when to collect the passport and renewed documents.",
+    "vi": "Sau khi hồ sơ được duyệt, Global Mobility báo cho Alex thời gian nhận hộ chiếu và giấy tờ mới."
+  },
+  {
+    "start": 60.886,
+    "chapter": "02 · Hồi hương",
+    "title": "Xác nhận điều kiện hỗ trợ",
+    "icon": "bag",
+    "en": "Now meet Jordan, who is finishing a role at RMIT Vietnam.",
+    "vi": "Tiếp theo là Jordan, người sắp kết thúc công việc tại RMIT Vietnam."
+  },
+  {
+    "start": 65.045,
+    "chapter": "02 · Hồi hương",
+    "title": "Xác nhận điều kiện hỗ trợ",
+    "icon": "bag",
+    "en": "Global Mobility emails eligible staff. If you resign, you need at least twelve months of service to qualify.",
+    "vi": "Global Mobility gửi email cho nhân viên đủ điều kiện. Nếu tự nghỉ việc, bạn cần làm việc ít nhất 12 tháng để đủ điều kiện."
+  },
+  {
+    "start": 72.167,
+    "chapter": "02 · Hồi hương",
+    "title": "Gửi hồ sơ xuất cảnh",
+    "icon": "file",
+    "en": "Jordan sends the passport, residence card, forms, and local residence registration promptly, along with any requested documents for dependants.",
+    "vi": "Jordan gửi sớm hộ chiếu, thẻ tạm trú, biểu mẫu, đăng ký tạm trú và giấy tờ người phụ thuộc theo yêu cầu."
+  },
+  {
+    "start": 81.533,
+    "chapter": "02 · Hồi hương",
+    "title": "Đặt chuyến bay",
+    "icon": "plane",
+    "en": "For eligible staff and approved direct dependants, Global Mobility arranges a one way economy flight to your home country.",
+    "vi": "Global Mobility sắp xếp chuyến bay phổ thông một chiều về nước cho nhân viên đủ điều kiện và người phụ thuộc trực tiếp đã được duyệt."
+  },
+  {
+    "start": 89.195,
+    "chapter": "02 · Hồi hương",
+    "title": "Đặt chuyến bay",
+    "icon": "plane",
+    "en": "The team books through the RMIT travel vendor. Check with them before buying any ticket.",
+    "vi": "Nhóm đặt vé qua nhà cung cấp của RMIT. Hãy hỏi nhóm trước khi mua vé."
+  },
+  {
+    "start": 94.515,
+    "chapter": "02 · Hồi hương",
+    "title": "Chờ duyệt visa xuất cảnh",
+    "icon": "clock",
+    "en": "Global Mobility prepares and submits the exit visa application. Ask them how long processing will take before you set your travel date.",
+    "vi": "Global Mobility chuẩn bị và nộp hồ sơ visa xuất cảnh. Hỏi nhóm về thời gian xử lý trước khi chốt ngày đi."
+  },
+  {
+    "start": 102.641,
+    "chapter": "02 · Hồi hương",
+    "title": "Chờ duyệt visa xuất cảnh",
+    "icon": "clock",
+    "en": "While the passport is being processed, pause all domestic and international travel.",
+    "vi": "Trong lúc hộ chiếu đang được xử lý, hãy tạm dừng mọi chuyến đi nội địa và quốc tế."
+  },
+  {
+    "start": 107.88,
+    "chapter": "02 · Hồi hương",
+    "title": "Sẵn sàng rời Việt Nam",
+    "icon": "check",
+    "en": "Once the exit visa is approved, Jordan collects the passport, and flies before the visa expires, within fifteen days of finishing work.",
+    "vi": "Sau khi visa xuất cảnh được duyệt, Jordan nhận lại hộ chiếu, và bay trước khi visa hết hạn, trong vòng 15 ngày kể từ ngày kết thúc công việc."
+  },
+  {
+    "start": 116.684,
+    "chapter": "02 · Hồi hương",
+    "title": "Sẵn sàng rời Việt Nam",
+    "icon": "check",
+    "en": "Thank you for your contribution to RMIT Vietnam, and safe travels.",
+    "vi": "Cảm ơn bạn đã đóng góp cho RMIT Vietnam. Chúc bạn có chuyến đi an toàn."
+  }
 ];
 
 if (typeof module !== 'undefined' && module.exports) {

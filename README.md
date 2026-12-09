@@ -1,10 +1,26 @@
-# Lịch trình cá nhân trên Plan with AI
+# RMIT Global Mobility
+
+[Mở website trên GitHub Pages](https://ppthaonhi.github.io/wil-a3/)
+
+GitHub Pages phục vụ giao diện trong thư mục `docs`. Dashboard, lịch, checklist và xuất lịch trình chạy trong trình duyệt. Phần AI, gửi email và tra cứu yêu cầu sử dụng máy chủ Node.js bên dưới.
+
+## Chạy trên máy
+
+Mở Terminal tại thư mục chứa `README.md` và `server.mjs`. Dùng Node.js 24 chạy lệnh sau.
+
+```bash
+node server.mjs
+```
+
+Mở `http://localhost:3000`. Bạn có thể dùng Dashboard, lịch, checklist và tạo lịch trình ngay. Để nhận hướng dẫn từ model, chọn một cách cấu hình AI bên dưới. Nếu cần gửi email tư vấn và gợi ý câu hỏi, đặt `RESEND_API_KEY` và `CONSULTATION_FROM` trên máy chủ rồi khởi động lại.
+
+## Lịch trình cá nhân trên Plan with AI
 
 Người dùng chọn thủ tục, chọn người cần chuẩn bị hồ sơ, rồi đặt ngày và thêm công việc nếu cần. Nút Quay lại giữ các lựa chọn trước đó. Trang lập lịch nhắc cho từng việc đã chọn. Người dùng có thể đổi ngày, thêm việc riêng, đánh dấu hoàn tất, lưu vào Dashboard hoặc tải lịch (.ics) và bảng Excel (.xlsx). Lịch nhắc do người dùng điều chỉnh. Hạn nộp hồ sơ theo email của Global Mobility.
 
 Trang gửi `POST /api/planner/answer` với `mode: "timeline"`, ngôn ngữ, mục tiêu, người đi cùng, mốc thời gian cùng mã và ngày của các bước trong hướng dẫn. Máy chủ lấy nội dung tương ứng từ danh mục song ngữ, rồi yêu cầu model viết hướng dẫn cho từng bước. Ngày nhắc và tiến độ do ứng dụng quản lý. Tên việc riêng được lưu trong trình duyệt. Khi dịch vụ AI gián đoạn, lịch và hai định dạng xuất vẫn dùng được với hướng dẫn có sẵn.
 
-Trang khách gửi yêu cầu đến `POST /api/planner/answer` trên cùng tên miền với trang web. Khi triển khai, chạy `node work/server.mjs` bằng Node.js 24 và trỏ tên miền vào cổng của tiến trình này (mặc định 3000). Nếu trang mở được nhưng yêu cầu tạo kế hoạch trả về HTTP 404 hoặc 405, kiểm tra máy chủ đang phục vụ cổng đó. Trước khi thay tiến trình đang gửi mail, cấu hình lại các biến môi trường của dịch vụ mail trên tiến trình mới.
+Trang khách gửi yêu cầu đến `POST /api/planner/answer` trên cùng tên miền với trang web. Khi triển khai, chạy `node server.mjs` bằng Node.js 24 và trỏ tên miền vào cổng của tiến trình này (mặc định 3000). Nếu trang mở được nhưng yêu cầu tạo kế hoạch trả về HTTP 404 hoặc 405, kiểm tra máy chủ đang phục vụ cổng đó. Trước khi thay tiến trình đang gửi mail, cấu hình lại các biến môi trường của dịch vụ mail trên tiến trình mới.
 
 ## Dùng NVIDIA Nemotron qua OpenRouter
 
@@ -22,12 +38,12 @@ Chế độ này gửi các lựa chọn và hướng dẫn của từng bước
 
 ## Chạy model trên máy chủ
 
-Dùng Node.js 24 trên Linux và chạy từ thư mục chứa `work`. Lệnh tải model cần Internet và khoảng 2,84 GB dung lượng cho tệp trọng số. Script kiểm tra SHA-256 trước khi dùng. Tệp giấy phép của NVIDIA nằm trong thư mục `models`.
+Dùng Node.js 24 trên Linux và chạy từ thư mục chứa `server.mjs`. Lệnh tải model cần Internet và khoảng 2,84 GB dung lượng cho tệp trọng số. Script kiểm tra SHA-256 trước khi dùng. Tệp giấy phép của NVIDIA nằm trong thư mục `models`.
 
 ```bash
-npm ci --prefix work/planner-ai --ignore-scripts
-bash work/planner-ai/setup-model.sh
-node work/server.mjs
+npm ci --prefix planner-ai --ignore-scripts
+bash planner-ai/setup-model.sh
+node server.mjs
 ```
 
 Mở `/?page=plan` trên máy chủ này. Bản mặc định dùng NVIDIA Nemotron 3 Nano 4B và chạy được bằng CPU. Các bước được xử lý trên máy chủ của website. [Model do NVIDIA phát hành](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF)
@@ -43,7 +59,7 @@ read -rsp 'NVIDIA API key: ' NVIDIA_API_KEY
 echo
 export NVIDIA_API_KEY
 export PLANNER_PROVIDER=nvidia-api
-node work/server.mjs
+node server.mjs
 ```
 
 Giữ các biến cấu hình email hiện có khi triển khai lại website. Với triển khai có khóa chung, phục vụ giao diện và endpoint AI trên cùng tên miền HTTPS.

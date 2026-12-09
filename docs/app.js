@@ -117,17 +117,18 @@ try {
   // The switch still works when storage is unavailable.
 }
 const copy = () => ui[language];
-const isContact = /^\/contact\/?$/.test(location.pathname);
-const isRequestStatus = /^\/status\/?$/.test(location.pathname);
 const pageUrl = new URL(location.href);
+const isContact = pageUrl.searchParams.get('page') === 'contact';
+const isRequestStatus = pageUrl.searchParams.get('page') === 'status';
+const onGitHubPages = location.hostname.endsWith('.github.io');
 const guidePages = new Map([['visa-renewal', 'renew'], ['departure', 'exit']]);
 const legacyPages = { 'gia-han': 'visa-renewal', 'xuat-nhap-canh': 'departure', faq: 'faq' };
-if (pageUrl.pathname === '/' && pageUrl.searchParams.get('page') === 'about') {
+if (pageUrl.searchParams.get('page') === 'about') {
   pageUrl.searchParams.delete('page');
   pageUrl.hash = 'gioi-thieu';
   history.replaceState(history.state, '', pageUrl);
 }
-if (pageUrl.pathname === '/' && !pageUrl.searchParams.has('page')) {
+if (!pageUrl.searchParams.has('page')) {
   pageUrl.hash = pageUrl.hash.replace(/^#home-(?=faq-\d+$)/, '#');
   const section = pageUrl.hash.match(/^#(gia-han|xuat-nhap-canh|faq)(?:-|$)/)?.[1];
   if (section) {
@@ -137,7 +138,7 @@ if (pageUrl.pathname === '/' && !pageUrl.searchParams.has('page')) {
   }
 }
 // Preserve links to tools that have moved from Discover to Dashboard.
-const dashboardToolAnchor = /^(gia-han|xuat-nhap-canh)-(?:checklist$|photo-tools$|doc-|documents-)/;
+const dashboardToolAnchor = /^(gia-han|xuat-nhap-canh)-(?:checklist$|completed$|photo-tools$|doc-|documents-)/;
 const legacyCalendar = /^#(gia-han|xuat-nhap-canh)-calendar$/.exec(pageUrl.hash);
 const legacyTool = dashboardToolAnchor.exec(pageUrl.hash.slice(1));
 if ((legacyCalendar || legacyTool) && ['guides', 'visa-renewal', 'departure'].includes(pageUrl.searchParams.get('page'))) {
@@ -146,9 +147,11 @@ if ((legacyCalendar || legacyTool) && ['guides', 'visa-renewal', 'departure'].in
   if (legacyCalendar) pageUrl.hash = 'dashboard-calendar';
   history.replaceState(history.state, '', pageUrl);
 }
-const rootPage = pageUrl.pathname === '/' ? pageUrl.searchParams.get('page') : null;
+const legacyDataAnchors = new Set(['dashboard-data-settings', 'dashboard-data-title', 'dashboard-delete-open']);
+const rootPage = pageUrl.searchParams.get('page');
 const isFaq = rootPage === 'faq';
 const isDashboard = rootPage === 'dashboard';
+const isSavedData = rootPage === 'saved-data';
 const isPlan = rootPage === 'plan';
 function guideFromUrl(url) {
   const page = url.searchParams.get('page');
@@ -156,16 +159,21 @@ function guideFromUrl(url) {
 }
 let activeGuide = rootPage ? guideFromUrl(pageUrl) : undefined;
 const isGuidePage = rootPage === 'guides' || Boolean(activeGuide);
-const isHome = !isContact && !isRequestStatus && !isFaq && !isGuidePage && !isDashboard && !isPlan;
+const isHome = !isContact && !isRequestStatus && !isFaq && !isGuidePage && !isDashboard && !isSavedData && !isPlan;
 const guidePage = document.querySelector('#guide-page');
 const guideRoutes = {
-  renew: '/?page=guides&topic=visa-renewal',
-  exit: '/?page=guides&topic=departure'
+  renew: '?page=guides&topic=visa-renewal',
+  exit: '?page=guides&topic=departure'
 };
 document.querySelector('#home-page').hidden = !isHome;
 guidePage.hidden = !isGuidePage;
 document.querySelector('#faq-page').hidden = !isFaq;
 document.querySelector('#dashboard-page').hidden = !isDashboard;
+document.querySelector('#saved-data-page').hidden = !isSavedData;
+const dashboardTopicParam = pageUrl.searchParams.get('topic');
+const dashboardTopicQuery = guidePages.has(dashboardTopicParam) ? '&topic=' + dashboardTopicParam : '';
+const savedDataHref = '?page=saved-data' + dashboardTopicQuery;
+if (isSavedData) document.querySelector('#saved-data-dashboard').href = '?page=dashboard' + dashboardTopicQuery;
 document.querySelector('#plan-page').hidden = !isPlan;
 document.querySelector('#contact-page').hidden = !isContact;
 document.querySelector('#request-status-page').hidden = !isRequestStatus;
@@ -211,10 +219,11 @@ const faqById = new Map(faqEntries.map(entry => [entry.id, entry]));
 
 let displayedPlan;
 const highlightPages = {
-  home: ['/', 'navHome'], dashboard: ['/?page=dashboard', 'navDashboard'],
-  discover: ['/?page=guides', 'navDiscover'], renew: [guideRoutes.renew, 'guideOpenRenewal'],
-  exit: [guideRoutes.exit, 'guideOpenDeparture'], plan: ['/?page=plan', null],
-  forum: ['/?page=faq', 'navForum'], contact: ['/contact', 'contactTitle'], status: ['/status', 'consultationTrackTitle']
+  home: ['./', 'navHome'], dashboard: ['?page=dashboard', 'navDashboard'],
+  data: ['?page=saved-data', 'dashboardDataSettings'],
+  discover: ['?page=guides', 'navDiscover'], renew: [guideRoutes.renew, 'guideOpenRenewal'],
+  exit: [guideRoutes.exit, 'guideOpenDeparture'], plan: ['?page=plan', null],
+  forum: ['?page=faq', 'navForum'], contact: ['?page=contact', 'contactTitle'], status: ['?page=status', 'consultationTrackTitle']
 };
 const activeContent = document.querySelector('#main > div:not([hidden])');
 const highlightExclusions = 'button,input,textarea,select,option,[contenteditable="true"],svg,dialog,script,style,template,#dashboard-important,#faq-view-dashboard,#faq-mark-feedback,[role="status"]';
@@ -223,6 +232,7 @@ function currentHighlightPage() {
   if (isFaq) return 'forum';
   if (isPlan) return 'plan';
   if (isDashboard) return 'dashboard';
+  if (isSavedData) return 'data';
   if (isContact) return 'contact';
   if (isRequestStatus) return 'status';
   return 'home';
@@ -271,7 +281,9 @@ function readFaqHighlights() {
           !Number.isSafeInteger(start) || start < 0 || !Number.isSafeInteger(end) || end - start !== value.quote.length) continue;
       const originalPage = pageParts?.[1];
       const movedToDashboard = ['renew', 'exit'].includes(originalPage) && dashboardToolAnchor.test(value.anchor);
-      highlights.push({ id, questionId: parts ? Number(parts[1]) : null, page: movedToDashboard ? 'dashboard' : originalPage,
+      let sourcePage = movedToDashboard ? 'dashboard' : originalPage;
+      if (sourcePage === 'dashboard' && legacyDataAnchors.has(value.anchor)) sourcePage = 'data';
+      highlights.push({ id, questionId: parts ? Number(parts[1]) : null, page: sourcePage,
         lang: (parts || pageParts)[2], topic: ['renew', 'exit'].includes(value.topic) ? value.topic : null, start, end, anchor: typeof value.anchor === 'string' ? value.anchor : '',
         section: typeof value.section === 'string' ? value.section : '', plan: value.plan, setup: value.setup, context: typeof value.context === 'string' ? value.context : '',
         quote: value.quote, updated: Number.isFinite(value.updated) ? value.updated : 0 });
@@ -342,7 +354,10 @@ function initializeFaqSuggestionForm() {
     if (invalid) question.focus();
   }
   document.querySelector('#faq-suggest-open').addEventListener('click', () => {
-    if (!sending) report('');
+    if (onGitHubPages) {
+      submit.disabled = question.disabled = true;
+      report('onlineServiceClosed');
+    } else if (!sending) report('');
     dialog.showModal();
   });
   document.querySelector('#faq-suggest-close').addEventListener('click', () => dialog.close());
@@ -524,7 +539,7 @@ function initializeHighlighter() {
     hasPageNotes = pageNotes.length > 0;
     paintScope(pageNotes, pageTextLayout);
     dashboardLink.hidden = !faqNotes.length;
-    if (faqNotes.length) dashboardLink.href = '/?page=dashboard#dashboard-highlight-' + faqNotes[0].id;
+    if (faqNotes.length) dashboardLink.href = '?page=dashboard#dashboard-highlight-' + faqNotes[0].id;
     for (const root of [activeContent, footer]) observer.observe(root, { subtree: true, childList: true, characterData: true,
       attributes: true, attributeFilter: ['open','hidden'] });
   }
@@ -698,7 +713,7 @@ function initializeHighlighter() {
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { toast.textContent = ''; }, 3200);
     }
-    if (!removing) dashboardLink.href = '/?page=dashboard#dashboard-highlight-' + id;
+    if (!removing) dashboardLink.href = '?page=dashboard#dashboard-highlight-' + id;
     if (restoreFocus) (document.querySelector(`[data-highlight="${id}"]`) || faqAnswerTitle).focus({ preventScroll: true });
   });
   window.addEventListener('resize', positionAction);
@@ -730,6 +745,9 @@ const guideBody = document.querySelector('#guide-body');
 const dashboardChecklists = document.querySelector('#dashboard-checklist-list');
 const checklistPrefix = 'mobility-checklist-';
 const guideDatePrefix = 'mobility-guide-dates-';
+const calendarEntryPrefix = 'mobility-calendar-event-';
+const defaultReminderTime = '08:30';
+const eventDialog = document.querySelector('#calendar-event-dialog');
 const minGuideDate = '1900-01-01';
 const maxGuideDate = '2100-12-31';
 const guideDates = { renew: loadGuideDates('renew'), exit: loadGuideDates('exit') };
@@ -741,7 +759,7 @@ let calendarTopic = guidePages.get(pageUrl.searchParams.get('topic')) || guidePa
 const linkedCalendarDay = pageUrl.searchParams.get('date');
 if (isDashboard && validGuideDate(linkedCalendarDay)) {
   guideCalendarViews[calendarTopic] = {
-    month: linkedCalendarDay.slice(0, 7), focusDay: linkedCalendarDay, selectedDay: linkedCalendarDay
+    month: linkedCalendarDay.slice(0, 7), focusDay: linkedCalendarDay, selectedDay: linkedCalendarDay, eventId: pageUrl.searchParams.get('event')
   };
 }
 
@@ -764,7 +782,6 @@ function loadGuideDates(key) {
 function renderGuidePlanner(key) {
   const planning = guidePlanningCopy[language];
   const { hint, fields } = planning[key];
-  const mainFieldCount = key === 'exit' ? 2 : 1;
   const openEditor = calendarHost.querySelector(`[data-guide-date-editor="${key}"]`)?.open ?? false;
   const renderFields = dateFields => dateFields.map(([name, label]) => `
     <label for="guide-date-${name}">${label}</label>
@@ -774,11 +791,11 @@ function renderGuidePlanner(key) {
       <h2 id="guide-planner-title">${icon('calendar')} ${planning.title}</h2>
       <p class="guide-calendar-intro">${planning.introduction}</p>
       <div id="guide-calendar"></div>
-      <p>${hint}</p>
-      ${renderFields(fields.slice(0, mainFieldCount))}
+      <p class="calendar-event-status" role="status" aria-atomic="true"></p>
       <details class="guide-date-editor" data-guide-date-editor="${key}" ${openEditor ? 'open' : ''}>
         <summary>${planning.editDates}</summary>
-        ${renderFields(fields.slice(mainFieldCount))}
+        <p>${hint}</p>
+        ${renderFields(fields)}
       </details>
       <div class="guide-planner-result" id="guide-planner-result" role="status" aria-atomic="true"></div>
       <p class="guide-local-save">${planning.localSave}</p>
@@ -795,36 +812,68 @@ function guideDerivedDates(key, dates) {
   return { latestFlight: limits.length ? Math.min(...limits) : NaN };
 }
 
+function calendarEntries(topic) {
+  const prefix = calendarEntryPrefix + topic + '-';
+  const entries = new Map();
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix)) continue;
+      try {
+        const entry = JSON.parse(localStorage.getItem(key));
+        if (entry && typeof entry === 'object') entries.set(key.slice(prefix.length), entry);
+      } catch { /* Skip an unreadable entry without losing the rest of the calendar. */ }
+    }
+  } catch { /* Key dates and saved plans can still be displayed. */ }
+  return entries;
+}
+
 function guideMilestones(key, dates = guideDates[key]) {
   const { fields } = guidePlanningCopy[language][key];
   const labels = guidePlanningCopy[language].calendar.events;
   const entries = [...fields.map(([name]) => [name, dates[name]]),
     ...Object.entries(guideDerivedDates(key, dates)).filter(([, date]) => Number.isFinite(date))
       .map(([name, date]) => [name, new Date(date).toISOString().slice(0, 10)])];
-  const events = entries.filter(([, date]) => validGuideDate(date)).map(([name,date]) => ({date,title:labels[name]}));
+  const events = entries.filter(([, date]) => validGuideDate(date)).map(([name,date]) => ({
+    id: 'date-' + name, date, title: labels[name], category: { flight: 'travel', emailCheck: 'document' }[name] || 'deadline'
+  }));
   const saved = loadSavedPlan(key);
   if (saved?.topic === key && saved.timeline) {
     for (const row of timelineRows(saved)) {
       if (row.done || (row.id === 'milestone' && dates[saved.dateKind] === row.date)) continue;
-      if (!events.some(event => event.date === row.date && event.title === row.title)) events.push({date:row.date, title:row.title});
+      if (events.some(event => event.date === row.date && event.title === row.title)) continue;
+      const category = { clinic: 'appointment', flight: 'travel', milestone: 'deadline' }[row.id] || 'document';
+      events.push({ id: 'plan-' + saved.uid + '-' + row.id, date: row.date, title: row.title, category });
     }
   }
-  return events.sort((a,b) => a.date.localeCompare(b.date));
+  const stored = calendarEntries(key);
+  for (const [id, entry] of stored) {
+    if (/^user-[a-f0-9-]{36}$/i.test(id) && validGuideDate(entry.date) && typeof entry.title === 'string' && entry.title.trim()) {
+      events.push({ id, date: entry.date, title: entry.title.slice(0,160), category: 'personal' });
+    }
+  }
+  const categories = guidePlanningCopy.en.calendar.categories;
+  return events.filter(event => stored.get(event.id)?.hiddenDate !== event.date).map(event => {
+    const entry = stored.get(event.id);
+    const category = entry && Object.hasOwn(categories, entry.category) ? entry.category : event.category;
+    const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(entry?.time) ? entry.time : defaultReminderTime;
+    return { ...event, category, time };
+  }).sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 }
 
-function reminderUrl(provider, { date, title }, description) {
+function reminderUrl(provider, { date, title, time }, description) {
   const outlook = provider === 'Outlook';
   const url = new URL(outlook
     ? 'https://outlook.office.com/calendar/0/deeplink/compose'
     : 'https://calendar.google.com/calendar/render');
-  // 08:30–09:30 in Vietnam (UTC+7).
-  const compactDate = date.replaceAll('-', '');
+  const start = new Date(date + 'T' + time + ':00+07:00');
+  const utc = value => value.toISOString().replace('.000Z', 'Z');
+  const startdt = utc(start);
+  const enddt = utc(new Date(start.getTime() + 3_600_000));
   Object.entries(outlook ? {
-    path: '/calendar/action/compose', rru: 'addevent', subject: title, body: description,
-    startdt: date + 'T01:30:00Z', enddt: date + 'T02:30:00Z'
+    path: '/calendar/action/compose', rru: 'addevent', subject: title, body: description, startdt, enddt
   } : {
     action: 'TEMPLATE', text: title, details: description, ctz: 'Asia/Ho_Chi_Minh',
-    dates: compactDate + 'T013000Z/' + compactDate + 'T023000Z'
+    dates: (startdt + '/' + enddt).replace(/[-:]/g, '')
   }).forEach(([key, value]) => url.searchParams.set(key, value));
   return url.href.replaceAll('&', '&amp;');
 }
@@ -844,17 +893,22 @@ function renderGuideCalendar(focusSelector) {
   const fieldsToSet = selectedDay ? planning[calendarTopic].fields.filter(([field]) => guideDates[calendarTopic][field] !== selectedDay) : [];
   const monthEvents = guideMilestones(calendarTopic).filter(event => event.date.startsWith(month));
   const visibleEvents = selectedDay ? monthEvents.filter(event => event.date === selectedDay) : monthEvents;
+  const selected = visibleEvents.find(event => event.id === view.eventId) || visibleEvents[0];
+  view.eventId = selected?.id;
   const focusDay = view.focusDay ?? (today.startsWith(month) ? today : month + '-01');
   const cells = Array.from({ length: firstWeekday + monthLength }, (_, index) => {
     if (index < firstWeekday) return '<td></td>';
     const day = index - firstWeekday + 1;
     const date = month + '-' + String(day).padStart(2, '0');
-    const eventCount = monthEvents.filter(event => event.date === date).length;
+    const dayEvents = monthEvents.filter(event => event.date === date);
+    const eventCount = dayEvents.length;
+    const dots = [...new Set(dayEvents.map(event => event.category))].map(category =>
+      `<i class="event-dot" data-category="${category}"></i>`).join('');
     const label = formatGuideDate(Date.parse(date), { dateStyle: 'full' });
     return `<td><button type="button" class="guide-calendar-day" data-calendar-day="${date}"
       aria-label="${label}${eventCount ? ' · ' + copy.eventCount(eventCount) : ''}"
       aria-pressed="${date === selectedDay}" ${date === today ? 'aria-current="date"' : ''}
-      tabindex="${date === focusDay ? '0' : '-1'}">${day}${eventCount ? '<span aria-hidden="true"></span>' : ''}</button></td>`;
+      tabindex="${date === focusDay ? '0' : '-1'}">${day}${dots ? `<span class="day-dots" aria-hidden="true">${dots}</span>` : ''}</button></td>`;
   });
   while (cells.length % 7) cells.push('<td></td>');
   const weeks = Array.from({ length: cells.length / 7 }, (_, index) =>
@@ -874,21 +928,34 @@ function renderGuideCalendar(focusSelector) {
         </div>
       </div>
       <table aria-labelledby="guide-calendar-month-title"><thead><tr>${weekdays.join('')}</tr></thead><tbody>${weeks.join('')}</tbody></table>
-      <button type="button" class="guide-calendar-link" data-calendar-action="today">${copy.today}</button>
+      <div class="calendar-month-actions">
+        <button type="button" class="guide-calendar-link" data-calendar-action="today">${copy.today}</button>
+        <button type="button" class="event-add" data-event-action="add" aria-haspopup="dialog"><span aria-hidden="true">+</span> ${copy.add}</button>
+      </div>
     </div>
     <section class="guide-calendar-events" aria-labelledby="guide-calendar-events-title">
       <div class="guide-calendar-events-heading">
         <h3 id="guide-calendar-events-title">${selectedDay ? formatGuideDate(Date.parse(selectedDay), { dateStyle: 'full' }) : copy.monthList}</h3>
         ${selectedDay ? `<button type="button" class="guide-calendar-link" data-calendar-action="month">${copy.showMonth}</button>` : ''}
       </div>
-      ${visibleEvents.length ? `
+      ${selected ? `
         <ul>${visibleEvents.map(event => `
-          <li><strong>${escapeTimelineText(event.title)}</strong><time datetime="${event.date}">${formatGuideDate(Date.parse(event.date), { dateStyle: 'medium' })}</time>
-          <div class="guide-calendar-reminders">${['Outlook', 'Google'].map(provider => `<a
-            href="${reminderUrl(provider, event, copy.reminderDescription)}" target="_blank" rel="noopener noreferrer"
-            aria-label="${escapeTimelineText(copy.addReminder(provider, event.title))}">${provider}</a>`).join('')}</div></li>`).join('')}</ul>
-        <p class="guide-calendar-reminder-note">${copy.reminderNote}</p>` : `<p>${selectedDay ? copy.emptyDay : copy.emptyMonth}</p>`}
-      ${fieldsToSet.length ? `<form id="guide-calendar-set-date-form" class="guide-calendar-set-date">
+          <li><button type="button" class="calendar-event-row" data-select-event="${event.id}" aria-pressed="${event.id === selected.id}">
+            <i class="event-dot" data-category="${event.category}" aria-hidden="true"></i>
+            <span><strong>${escapeTimelineText(event.title)}</strong><small>${copy.categories[event.category]}</small></span>
+            <time datetime="${event.date}T${event.time}:00+07:00">${formatGuideDate(Date.parse(event.date), { day:'numeric', month:'short' })}<br>${event.time}</time>
+          </button></li>`).join('')}</ul>
+        <div class="calendar-selection">
+          <strong>${copy.selected} · ${escapeTimelineText(selected.title)}</strong>
+          <div class="guide-calendar-reminders" role="group" aria-label="${copy.exportLabel}">
+            ${['Outlook', 'Google'].map(provider => `<a href="${reminderUrl(provider, selected, copy.reminderDescription)}" target="_blank" rel="noopener noreferrer"
+                aria-label="${escapeTimelineText(copy.addReminder(provider, selected.title))}">${provider}</a>`).join('')}
+            <button type="button" class="guide-calendar-link" data-event-action="edit" aria-haspopup="dialog">${copy.edit}</button>
+          </div>
+          <p class="guide-calendar-reminder-note">${copy.reminderNote}</p>
+        </div>` : `<p>${selectedDay ? copy.emptyDay : copy.emptyMonth}</p>`}
+      ${fieldsToSet.length ? `<details class="guide-date-editor"><summary>${copy.milestoneSettings}</summary>
+        <form id="guide-calendar-set-date-form" class="guide-calendar-set-date">
         <label for="guide-calendar-set-date">${copy.setDate}</label>
         <select id="guide-calendar-set-date" name="milestone" required>
           <option value="">${copy.chooseDateType}</option>
@@ -899,7 +966,7 @@ function renderGuideCalendar(focusSelector) {
           }).join('')}
         </select>
         <button class="button qa-link" type="submit">${copy.saveDate}</button>
-      </form>` : ''}
+      </form></details>` : ''}
     </section>`;
   if (focusSelector) {
     const target = calendar.querySelector(focusSelector);
@@ -976,41 +1043,68 @@ function renderChecklist(key, guideId) {
     const actions = item.actions ?? [];
     const sources = (item.sources ?? []).filter(source => !actions.includes(source)).map(sourceLink).join('');
     groups.get(item.group).push(`
-      <li class="document-entry nav-target" id="${entryId}">
-        <div class="document-entry-heading">
-          <span class="document-icon">${icon(item.icon)}</span>
-          <label class="document-ready"><input type="checkbox" data-doc="${docId}" aria-labelledby="${entryId}-ready ${entryId}-title"
-            ${documentChecked(docId, `${key}-${index}`) ? 'checked' : ''}><span id="${entryId}-ready">${documents.ready}</span></label>
+      <li class="document-entry nav-target" id="${entryId}" data-pending-group="${guideId}-documents-${item.group}" data-order="${index}">
+        <span class="document-icon">${icon(item.icon)}</span>
+        <div class="document-entry-main">
+          <details class="document-requirements" id="${entryId}-requirements">
+            <summary aria-labelledby="${entryId}-title" aria-describedby="${entryId}-caption">
+              <span class="document-name" id="${entryId}-title">${title}</span>
+              <span class="document-caption" id="${entryId}-caption">${item.caption[language]}</span>
+            </summary>
+            <div class="document-entry-text">${points.map(point => `<p>${point}</p>`).join('')}</div>
+            ${sources ? `<div class="sources document-entry-links">${sources}</div>` : ''}
+          </details>
+          ${actions.length ? `<div class="document-actions">${actions.map(sourceLink).join('')}</div>` : ''}
         </div>
-        <h4 id="${entryId}-title">${title}</h4>
-        <p class="document-caption">${item.caption[language]}</p>
-        ${actions.length ? `<div class="document-actions">${actions.map(sourceLink).join('')}</div>` : ''}
-        <details class="document-requirements" id="${entryId}-requirements">
-          <summary>${documents.requirements}</summary>
-          <div class="document-entry-text">${points.map(point => `<p>${point}</p>`).join('')}</div>
-          ${sources ? `<div class="sources document-entry-links">${sources}</div>` : ''}
-        </details>
+        <label class="document-ready"><input type="checkbox" data-doc="${docId}" aria-labelledby="${entryId}-ready ${entryId}-title"
+          ${documentChecked(docId, `${key}-${index}`) ? 'checked' : ''}><span id="${entryId}-ready">${documents.ready}</span></label>
       </li>`);
   });
-  return `
-    <nav class="document-group-links" aria-label="${documents.groupNavigation}">
-      ${[...groups.keys()].map(group => `<a href="#${guideId}-documents-${group}">${documents.groupLinks[group]}</a>`).join('')}
-    </nav>
-    ${Array.from(groups, ([group, entries]) => {
-      const [groupTitle, hint] = documents.groups[group];
-      return `<section class="document-group nav-target" id="${guideId}-documents-${group}" aria-labelledby="${guideId}-documents-${group}-title">
-        <h3 id="${guideId}-documents-${group}-title">${groupTitle}</h3>
-        <p>${hint}</p>
-        <ul class="document-checklist">${entries.join('')}</ul>
-      </section>`;
-    }).join('')}`;
+  const pendingGroups = Array.from(groups, ([group, entries]) => {
+    const [groupTitle, hint] = documents.groups[group];
+    return `<section class="document-group nav-target" id="${guideId}-documents-${group}" aria-labelledby="${guideId}-documents-${group}-title">
+      <h3 id="${guideId}-documents-${group}-title">${groupTitle}</h3>
+      <p>${hint}</p>
+      <ul class="document-checklist">${entries.join('')}</ul>
+    </section>`;
+  }).join('');
+  return `<a class="completed-jump" data-completed-jump href="#${guideId}-completed" hidden>${documents.viewCompleted}</a>
+    <p data-checklist-finished hidden>${documents.allReady}</p>
+    ${pendingGroups}
+    <section class="document-group completed-documents nav-target" id="${guideId}-completed" aria-labelledby="${guideId}-completed-title" hidden>
+      <h3 id="${guideId}-completed-title">${documents.completed}</h3>
+      <p>${documents.undoHint}</p>
+      <ul class="document-checklist" data-completed-list></ul>
+    </section>`;
 }
 
-function updateChecklistProgress(card) {
-  const items = card.querySelectorAll('[data-doc]');
-  const ready = Array.from(items).filter(item => item.checked).length;
+function updateChecklist(card, changedInput) {
+  const items = Array.from(card.querySelectorAll('[data-doc]'));
+  const completedList = card.querySelector('[data-completed-list]');
+  // Keep keyboard users at the next task in the list they were working through.
+  let nextFocus;
+  const keyboardFocus = changedInput?.matches(':focus-visible');
+  if (changedInput && changedInput === document.activeElement) {
+    const peers = items.filter(input => input === changedInput || input.checked !== changedInput.checked);
+    const index = peers.indexOf(changedInput);
+    nextFocus = peers[index + 1] || peers[index - 1] || changedInput;
+  }
+  for (const input of changedInput ? [changedInput] : items) {
+    const row = input.closest('.document-entry');
+    const list = input.checked ? completedList : document.getElementById(row.dataset.pendingGroup).querySelector('ul');
+    if (row.parentElement === list) continue;
+    const following = Array.from(list.children).find(other => Number(other.dataset.order) > Number(row.dataset.order));
+    list.insertBefore(row, following || null);
+  }
+  for (const group of card.querySelectorAll('.document-group')) {
+    group.hidden = !group.querySelector('.document-entry');
+  }
+  const ready = completedList.childElementCount;
+  card.querySelector('[data-completed-jump]').hidden = ready === 0 || ready === items.length;
+  card.querySelector('[data-checklist-finished]').hidden = ready !== items.length;
   card.querySelector('[data-ready-count]').textContent = guidePlanningCopy[language].documents.progress(ready, items.length);
   card.querySelector('progress').value = ready;
+  nextFocus?.focus({ preventScroll: !keyboardFocus });
 }
 
 function renderGuideSelection() {
@@ -1093,7 +1187,7 @@ function renderGuide(key) {
     ...(key === 'exit' ? [['#' + id + '-entry', text.arrivalTitle]] : []),
     ['#' + id + '-offices', text.offices],
     ...(key === 'renew' ? [['#' + id + '-clinics', text.clinicTitle]] : []),
-    [`/?page=dashboard&amp;topic=${legacyPages[id]}#${id}-checklist`, t.checklist],
+    [`?page=dashboard&amp;topic=${legacyPages[id]}#${id}-checklist`, t.checklist],
     ['#' + id + '-notes', t.guideRemindersTitle]
   ];
   document.title = article.title + ' | Global Mobility';
@@ -1123,7 +1217,7 @@ function renderGuide(key) {
                 </div>
                 ${guideReferences(article.links[index])}
               </section>`).join('')}
-            <a class="button red rounded-action guide-plan-action" href="/?page=plan&amp;topic=${legacyPages[id]}">${icon('plan-assistant')} Plan with AI ${icon('arrow')}</a>
+            <a class="button red rounded-action guide-plan-action" href="?page=plan&amp;topic=${legacyPages[id]}">${icon('plan-assistant')} Plan with AI ${icon('arrow')}</a>
           </section>
           ${key === 'exit' ? `<section class="guide-box guide-entry nav-target" id="${id}-entry">
             <h2>${text.arrivalTitle}</h2>
@@ -1170,6 +1264,13 @@ function saveGuideDate(guideDate, value, keepSelectedDay = false) {
   }
   try {
     localStorage.setItem(guideDatePrefix + calendarTopic, JSON.stringify(dates));
+    const preferenceKey = calendarEntryPrefix + calendarTopic + '-date-' + guideDate;
+    const preference = JSON.parse(localStorage.getItem(preferenceKey));
+    if (value && preference?.hiddenDate === value) {
+      delete preference.hiddenDate;
+      localStorage.setItem(preferenceKey, JSON.stringify(preference));
+    }
+    calendarHost.querySelector(`[data-guide-date="${guideDate}"]`).defaultValue = dates[guideDate] || '';
   } catch {
     // The plan still works within this page when storage is unavailable.
   }
@@ -1202,13 +1303,140 @@ dashboardChecklists.addEventListener('change', event => {
   checklist.set(doc, event.target.checked);
   try {
     localStorage.setItem(checklistPrefix + doc, event.target.checked ? '1' : '0');
+    event.target.defaultChecked = event.target.checked;
   } catch {
     // The checklist can still be used on this page when storage is restricted.
   }
-  updateChecklistProgress(event.target.closest('.dashboard-checklist'));
+  updateChecklist(event.target.closest('.dashboard-checklist'), event.target);
 });
 
+function openCalendarEventEditor(editing) {
+  const calendarCopy = guidePlanningCopy[language].calendar;
+  const view = guideCalendarViews[calendarTopic];
+  const entry = editing ? guideMilestones(calendarTopic).find(event => event.id === view.eventId) : null;
+  if (editing && !entry) return;
+  const personal = !entry || entry.id.startsWith('user-');
+  const date = entry?.date || view.selectedDay || view.focusDay ||
+    (view.month && view.month !== vietnamDate.format().slice(0,7) ? view.month + '-01' : vietnamDate.format());
+  eventDialog.innerHTML = `
+    <h2 id="calendar-event-heading">${editing ? calendarCopy.edit : calendarCopy.add}</h2>
+    <form>
+      <label for="event-title">${calendarCopy.title}</label>
+      <input id="event-title" name="title" type="text" maxlength="160" required ${personal ? 'autofocus' : 'readonly'}>
+      <div class="event-schedule">
+        <div><label for="event-date">${calendarCopy.date}</label>
+          <input id="event-date" name="date" type="date" min="${minGuideDate}" max="${maxGuideDate}" required ${personal ? '' : 'readonly'}></div>
+        <div><label for="event-time">${calendarCopy.time}</label>
+          <input id="event-time" name="time" type="time" required ${personal ? '' : 'autofocus'}></div>
+      </div>
+      ${personal ? '' : `<p class="event-source-hint">${calendarCopy.sourceHint}</p>`}
+      <fieldset><legend>${calendarCopy.category}</legend>
+        <div class="event-categories">${Object.entries(calendarCopy.categories).map(([key,name]) => `
+          <label><input type="radio" name="category" value="${key}" ${key === (entry?.category || 'personal') ? 'checked' : ''}>
+            <i class="event-dot" data-category="${key}" aria-hidden="true"></i>${name}</label>`).join('')}</div>
+      </fieldset>
+      <div class="event-dialog-actions">
+        <button class="button qa-link" type="submit">${calendarCopy.save}</button>
+        <button class="faq-action" type="button" data-event-cancel>${calendarCopy.cancel}</button>
+      </div>
+      ${editing ? `<button type="button" class="event-remove-link" data-event-delete>${calendarCopy.remove}</button>` : ''}
+    </form>
+    <div data-event-confirmation hidden>
+      <p class="event-delete-name"></p>
+      ${personal ? '' : `<p>${calendarCopy.sourceRemove}</p>`}
+      <div class="event-dialog-actions">
+        <button type="button" class="faq-action" data-event-keep>${calendarCopy.keep}</button>
+        <button type="button" class="button red" data-event-confirm>${calendarCopy.confirmRemove}</button>
+      </div>
+    </div>
+    <p role="alert" class="event-error"></p>`;
+  const form = eventDialog.querySelector('form');
+  const fields = form.elements;
+  fields.title.value = entry?.title || '';
+  fields.date.value = date;
+  fields.time.value = entry?.time || defaultReminderTime;
+  fields.title.oninput = () => fields.title.setCustomValidity('');
+  const error = eventDialog.querySelector('.event-error');
+  const heading = eventDialog.querySelector('h2');
+  const confirmation = eventDialog.querySelector('[data-event-confirmation]');
+  const remove = eventDialog.querySelector('[data-event-delete]');
+  function commit(deleting) {
+    if (refreshAfterExternalReset()) return;
+    const current = entry && guideMilestones(calendarTopic).find(event => event.id === entry.id);
+    if (entry && (!current || ['title','date','category','time'].some(key => entry[key] !== current[key]))) {
+      error.textContent = calendarCopy.missing;
+      return;
+    }
+    let id = entry?.id;
+    try {
+      id ||= 'user-' + crypto.randomUUID();
+      const key = calendarEntryPrefix + calendarTopic + '-' + id;
+      if (deleting && personal) localStorage.removeItem(key);
+      else {
+        const record = { category: fields.category.value, time: fields.time.value };
+        if (deleting) Object.assign(record, { hiddenDate: entry.date, category: entry.category, time: entry.time });
+        else if (personal) Object.assign(record, { title: fields.title.value.trim(), date: fields.date.value });
+        localStorage.setItem(key, JSON.stringify(record));
+      }
+    } catch {
+      error.textContent = calendarCopy.saveError;
+      return;
+    }
+    eventDialog.close();
+    const savedDate = fields.date.value;
+    if (!deleting) {
+      guideCalendarViews[calendarTopic] = {
+        month: savedDate.slice(0,7), focusDay: savedDate,
+        selectedDay: view.selectedDay ? savedDate : undefined, eventId: id
+      };
+    }
+    renderGuideCalendar(deleting ? '[data-event-action="add"]' : `[data-select-event="${id}"]`);
+    renderUpcomingDates();
+    calendarHost.querySelector('.calendar-event-status').textContent = deleting ? calendarCopy.removed : calendarCopy.saved;
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!fields.title.value.trim()) {
+      fields.title.setCustomValidity(calendarCopy.titleNeeded);
+      fields.title.reportValidity();
+      return;
+    }
+    commit(false);
+  };
+  form.querySelector('[data-event-cancel]').onclick = () => eventDialog.close();
+  if (remove) {
+    remove.onclick = () => {
+      form.hidden = true;
+      confirmation.hidden = false;
+      error.textContent = '';
+      heading.textContent = calendarCopy.deleteTitle;
+      confirmation.querySelector('.event-delete-name').textContent = entry.title;
+      confirmation.querySelector('[data-event-keep]').focus();
+    };
+    confirmation.querySelector('[data-event-keep]').onclick = () => {
+      form.hidden = false;
+      confirmation.hidden = true;
+      heading.textContent = calendarCopy.edit;
+      error.textContent = '';
+      remove.focus();
+    };
+    confirmation.querySelector('[data-event-confirm]').onclick = () => commit(true);
+  }
+  eventDialog.showModal();
+}
+
 calendarHost.addEventListener('click', event => {
+  const option = event.target.closest('[data-select-event]');
+  if (option) {
+    guideCalendarViews[calendarTopic].eventId = option.dataset.selectEvent;
+    renderGuideCalendar(`[data-select-event="${option.dataset.selectEvent}"]`);
+    return;
+  }
+  const action = event.target.closest('[data-event-action]');
+  if (action) {
+    openCalendarEventEditor(action.dataset.eventAction === 'edit');
+    return;
+  }
   const button = event.target.closest('[data-calendar-day], [data-calendar-action]');
   if (!button) return;
   const { calendarDay, calendarAction } = button.dataset;
@@ -2982,13 +3210,8 @@ const seek = document.querySelector('#seek');
 const play = document.querySelector('#play-toggle');
 const mute = document.querySelector('#mute');
 const stage = document.querySelector('#stage');
-let cues = [];
 let activeCue;
 let activeScene;
-const filmData = fetch('/cues.json').then(response => {
-  if (!response.ok) throw new Error('Missing subtitles');
-  return response.json();
-}).then(data => { cues = data; }).catch(() => {});
 const colors = { mail: '#f9bdac', file: '#ffe5c2', clock: '#ded7ff', pass: '#ffc2cc', check: '#c7efd8', bag: '#ffc2cc', plane: '#ffdfb8' };
 
 function sceneArt(symbol, departure) {
@@ -3019,14 +3242,13 @@ function updatePlayer() {
   document.querySelector('#time').textContent = `${formatTime(voice.currentTime)} / ${formatTime(duration)}`;
   play.textContent = voice.paused ? copy().play : copy().pause;
   stage.classList.toggle('paused', voice.paused);
-  const cue = cues.findLast(item => item.start <= voice.currentTime) || cues[0];
+  const cue = filmCues.findLast(item => item.start <= voice.currentTime) || filmCues[0];
   if (!cue || cue === activeCue) return;
-  const cueIndex = cues.indexOf(cue);
-  const titles = [...new Set(cues.map(item => item.title))];
+  const titles = [...new Set(filmCues.map(item => item.title))];
   const departure = cue.chapter.startsWith('02');
   const caption = document.querySelector('#caption');
   caption.lang = language;
-  caption.textContent = language === 'vi' ? vietnameseCaptions[cueIndex] : cue.line;
+  caption.textContent = cue[language];
   document.querySelector('#chapter').textContent = copy().chapters[Number(departure)];
   document.querySelector('#scene-title').textContent = language === 'en' ? englishScenes[titles.indexOf(cue.title)] : cue.title;
   if (activeScene !== cue.title) {
@@ -3043,7 +3265,6 @@ document.querySelector('#open-film').addEventListener('click', () => {
   if (voice.ended) voice.currentTime = 0;
   updatePlayer();
   startPlayback();
-  filmData.then(updatePlayer);
 });
 document.querySelector('.close').addEventListener('click', () => film.close());
 film.addEventListener('close', () => voice.pause());
@@ -3061,15 +3282,29 @@ mute.addEventListener('click', () => {
 ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended', 'seeked'].forEach(event => voice.addEventListener(event, updatePlayer));
 
 
+function openContainingDetails(target) {
+  for (let detail = target?.closest('details'); detail; detail = detail.parentElement?.closest('details')) {
+    detail.open = true;
+  }
+}
+
 function revealDestination() {
   const id = location.hash.slice(1);
+  if (isDashboard && legacyDataAnchors.has(id)) {
+    location.replace(savedDataHref);
+    return;
+  }
   if (id.startsWith('highlight-site-')) {
     const note = readFaqHighlights().find(item => item.id === id.slice(10));
+    if (isDashboard && note?.page === 'data') {
+      location.replace(savedDataHref + location.hash);
+      return;
+    }
     if (note?.page === 'dashboard') {
       const anchoredTopic = guidePages.get(legacyPages[dashboardToolAnchor.exec(note.anchor)?.[1]]);
       const topic = note.topic || anchoredTopic;
       if ((isGuidePage && anchoredTopic) || (isDashboard && topic && topic !== calendarTopic)) {
-        location.replace('/?page=dashboard&topic=' + legacyPages[guides[topic].id] + location.hash);
+        location.replace('?page=dashboard&topic=' + legacyPages[guides[topic].id] + location.hash);
         return;
       }
     }
@@ -3077,8 +3312,8 @@ function revealDestination() {
       if (language !== note.lang) { language = note.lang; renderLanguage(); }
       const section = document.getElementById(note.section);
       const anchor = document.getElementById(note.anchor);
-      const disclosure = (section || anchor)?.closest('details');
-      if (disclosure) disclosure.open = true;
+      openContainingDetails(anchor || section);
+      if (section && !section.contains(anchor)) openContainingDetails(section);
       faqHighlighter.refresh();
       return document.querySelector(`mark[data-highlight="${note.id}"]`) || anchor || activeContent;
     }
@@ -3120,13 +3355,13 @@ function revealDestination() {
       return;
     }
   }
-  const target = document.getElementById(id);
-  if (isDashboard && !target && /^dashboard-(faq|highlight)-/.test(id)) return document.querySelector('#dashboard-important');
-  if (isDashboard && target) {
-    for (const disclosure of dashboardChecklists.querySelectorAll('details:not([open])')) {
-      if (disclosure.contains(target)) disclosure.open = true;
-    }
+  let target = document.getElementById(id);
+  const emptyGroup = isDashboard && target?.closest('.document-group[hidden]');
+  if (emptyGroup) {
+    target = dashboardChecklists.querySelector(`[data-pending-group="${CSS.escape(emptyGroup.id)}"]`) || target;
   }
+  if (isDashboard && !target && /^dashboard-(faq|highlight)-/.test(id)) return document.querySelector('#dashboard-important');
+  if (isDashboard) openContainingDetails(target);
   return target;
 }
 
@@ -3137,7 +3372,7 @@ window.addEventListener('hashchange', () => {
 });
 
 async function consultationApi(endpoint, body) {
-  const response = await fetch('/api/consultation/' + endpoint, body ? {
+  const response = await fetch('./api/consultation/' + endpoint, body ? {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
@@ -3156,9 +3391,11 @@ function initializeConsultation() {
   const imageInput = document.querySelector('#consultation-image');
   const removeImage = document.querySelector('#consultation-remove-image');
 
-  consultationApi('config').then(config => {
-    extraFields.hidden = config.detailsAndImage !== true;
-  }).catch(() => {});
+  if (!onGitHubPages) {
+    consultationApi('config').then(config => {
+      extraFields.hidden = config.detailsAndImage !== true;
+    }).catch(() => {});
+  }
 
   let requestKey;
   let sending = false;
@@ -3166,8 +3403,8 @@ function initializeConsultation() {
 
   function render() {
     const t = copy();
-    button.disabled = sending;
-    submitStatus.textContent = submitMessage ? t[submitMessage] || t.consultationServerError : '';
+    button.disabled = sending || onGitHubPages;
+    submitStatus.textContent = onGitHubPages ? t.onlineServiceClosed : submitMessage ? t[submitMessage] || t.consultationServerError : '';
   }
 
   form.addEventListener('submit', async event => {
@@ -3202,7 +3439,7 @@ function initializeConsultation() {
       }
       const result = await consultationApi('requests', data);
       document.querySelector('#consultation-reference').textContent = result.reference;
-      document.querySelector('#consultation-received-link').href = '/status?reference=' + encodeURIComponent(result.reference);
+      document.querySelector('#consultation-received-link').href = '?page=status&reference=' + encodeURIComponent(result.reference);
       received.hidden = false;
       submitMessage = '';
     } catch (error) {
@@ -3254,8 +3491,8 @@ function initializeRequestStatus() {
 
   function render() {
     const t = copy();
-    button.disabled = checking;
-    message.textContent = statusKey ? t[statusKey] || t.consultationServerError : '';
+    button.disabled = checking || onGitHubPages;
+    message.textContent = onGitHubPages ? t.onlineServiceClosed : statusKey ? t[statusKey] || t.consultationServerError : '';
     result.hidden = !resultData;
     if (!resultData) return;
     document.querySelector('#status-result-reference').textContent = resultData.reference;
@@ -3331,15 +3568,15 @@ const planStorageKey = 'mobility-saved-plan';
 const planAdviceLinks = {
   custom: {photo: checklistSources.photoTools.url},
   renew: {
-    travel: '/?page=faq#faq-13',
+    travel: '?page=faq#faq-13',
     photo: checklistSources.photoTools.url,
-    trc: '/?page=dashboard#gia-han-documents-residence',
-    dependants: '/?page=dashboard#gia-han-doc-family'
+    trc: '?page=dashboard#gia-han-documents-residence',
+    dependants: '?page=dashboard#gia-han-doc-family'
   },
   exit: {
     flight: guideRoutes.exit + '#' + guideStepId(guides.exit, 1),
     visa: guideRoutes.exit + '#' + guideStepId(guides.exit, 2),
-    dependants: '/?page=dashboard#xuat-nhap-canh-doc-dependants'
+    dependants: '?page=dashboard#xuat-nhap-canh-doc-dependants'
   }
 };
 const planDateKinds = { target: 'planDateTarget', trcExpiry: 'planDateTrc', flight: 'planDateFlight', permitExpiry: 'planDatePermit', lastDay: 'planDateLastDay', visaExpiry: 'planDateVisa' };
@@ -3348,9 +3585,9 @@ function planFaqTopic(id) {
   return id >= 12 ? 'renew' : 'exit';
 }
 
-function calendarHref(topic, date = '') {
-  return '/?page=dashboard&amp;topic=' + (topic === 'exit' ? 'departure' : 'visa-renewal')
-    + (date ? '&amp;date=' + date : '') + '#dashboard-calendar';
+function calendarHref(topic, date = '', eventId = '') {
+  return '?page=dashboard&amp;topic=' + (topic === 'exit' ? 'departure' : 'visa-renewal')
+    + (date ? '&amp;date=' + date : '') + (eventId ? '&amp;event=' + encodeURIComponent(eventId) : '') + '#dashboard-calendar';
 }
 
 function parseSavedPlan(saved) {
@@ -3655,7 +3892,7 @@ function initializePlanner() {
   }
 
   function showStep(focus = false) {
-    const dashboard = '/?page=dashboard' + (goal ? '&topic=' + legacyPages[guides[goal].id] : '');
+    const dashboard = '?page=dashboard' + (goal ? '&topic=' + legacyPages[guides[goal].id] : '');
     document.getElementById('plan-calendar-tool').href = dashboard + '#dashboard-calendar';
     document.getElementById('plan-saved-tool').href = dashboard + '#dashboard-plan-title';
     const complete = step === 3 && Boolean(plan);
@@ -3749,7 +3986,7 @@ function initializePlanner() {
             ${row.id === 'photo' ? `<a class="timeline-photo" href="${planAdviceLinks.renew.photo}">${plannerReplies[language].photoCamera}</a>` : ''}
             <label class="timeline-date"><span>${t.tlDate}</span><input aria-label="${t.tlDate} · ${escapeTimelineText(row.title)}" type="date" min="${minGuideDate}" max="${maxGuideDate}" data-date="${row.id}" value="${row.date}"></label></li>`).join('')}</ol>
       ${plan.family === 'yes' ? `<div class="timeline-family-links"><a class="guide-detail-link" href="${planAdviceLinks[plan.topic].dependants}">${t.planFamilyGuide}</a>
-        ${plan.topic === 'exit' ? `<a class="guide-detail-link" href="/?page=faq#faq-4">${t.planFlightFamilyFaq}</a>` : ''}</div>` : ''}
+        ${plan.topic === 'exit' ? `<a class="guide-detail-link" href="?page=faq#faq-4">${t.planFlightFamilyFaq}</a>` : ''}</div>` : ''}
       <form id="timeline-add"><label>${t.tlOwn}<input name="title" maxlength="160" required></label>
         <label>${t.tlDate}<input type="date" name="date" min="${minGuideDate}" max="${maxGuideDate}" value="${plan.start}" required></label>
         <button type="submit" class="button qa-link">${t.tlAdd}</button></form>
@@ -3757,7 +3994,7 @@ function initializePlanner() {
       <div class="plan-result-actions timeline-actions">
         <button type="button" id="timeline-ics" class="button red">${icon('calendar')}${t.tlCalendar}</button>
         <button type="button" id="timeline-xlsx" class="button qa-link">${icon('file')}${t.tlExcel}</button>
-        ${saved ? `<a class="guide-detail-link" href="/?page=dashboard&amp;topic=${legacyPages[guides[plan.topic].id]}#dashboard-plan-title">${t.tlOpenSaved}</a>`
+        ${saved ? `<a class="guide-detail-link" href="?page=dashboard&amp;topic=${legacyPages[guides[plan.topic].id]}#dashboard-plan-title">${t.tlOpenSaved}</a>`
           : `<button type="button" id="plan-save" class="guide-detail-link">${t.planSave}</button>`}
       </div><p id="plan-save-status" role="status">${saveError ? t.planSaveError : saved ? t.planSaved : ''}</p>
       ${saved ? `<a class="guide-detail-link" href="${calendarHref(plan.topic,(rows.find(row => !row.done) || rows[0]).date)}">${t.planOpenCalendar}</a>` : ''}`;
@@ -3768,6 +4005,7 @@ function initializePlanner() {
 
   // The suggested dates stay editable while the server tailors the instructions.
   async function refine() {
+    if (onGitHubPages) return;
     pending?.abort();
     const controller = new AbortController();
     const current = plan, lang = language;
@@ -3775,7 +4013,7 @@ function initializePlanner() {
     requestLanguage = lang;
     result.querySelector('#timeline-ai-state').textContent = statusText();
     try {
-      const response = await fetch('/api/planner/answer',{method:'POST', signal:controller.signal,
+      const response = await fetch('./api/planner/answer',{method:'POST', signal:controller.signal,
         headers:{'Content-Type':'application/json'}, body:JSON.stringify({mode:'timeline',lang,topic:current.topic,
           family:current.family,dateKind:planDateKinds[current.dateKind || 'target'],date:current.date,
           tasks:current.timeline.filter(task => !task.title).map(({id,date}) => ({id,date}))})});
@@ -3928,7 +4166,7 @@ function renderDashboardFaqs() {
       const topic = note.topic || (note.anchor?.startsWith('xuat-nhap-canh') || note.section?.startsWith('xuat-nhap-canh') ? 'exit' : 'renew');
       route += '&topic=' + legacyPages[guides[topic].id];
     }
-    source.href = route ? route + '#highlight-' + note.id : '/?page=faq#faq-' + note.id;
+    source.href = route ? route + '#highlight-' + note.id : '?page=faq#faq-' + note.id;
     source.lang = note.lang;
     source.querySelector('span').textContent = note.page ? highlightPageLabel(note.page, note.lang) : faqById.get(note.questionId)[note.lang][0];
     const remove = row.querySelector('button');
@@ -3946,7 +4184,7 @@ function renderDashboardFaqs() {
     return `<li id="dashboard-faq-${entry.id}" class="nav-target" tabindex="-1">
       <div>
         <span class="important-faq-topic">${t[entry.topic]}</span>
-        <h3 id="dashboard-faq-title-${entry.id}"><a href="/?page=faq#faq-${entry.id}">${question}</a></h3>
+        <h3 id="dashboard-faq-title-${entry.id}"><a href="?page=faq#faq-${entry.id}">${question}</a></h3>
         <p>${answer}</p>
       </div>
       <button class="faq-action faq-unmark" type="button" data-remove-faq="${entry.id}"
@@ -3964,12 +4202,12 @@ function renderUpcomingDates() {
     .filter(({ date }) => date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const host = document.querySelector('#dashboard-dates');
   const showMore = host.querySelector('details')?.open;
-  const dateList = events => `<ul class="dashboard-milestones">${events.map(({ date, title }) => `
-    <li><time datetime="${date}">${planDateLabel(date)}</time><a href="${calendarHref(calendarTopic, date)}">${escapeTimelineText(title)}</a></li>`).join('')}</ul>`;
-  host.innerHTML = upcoming.length ? dateList(upcoming.slice(0, 3)) : `<p>${t.dashboardNoDates}</p>`;
-  if (upcoming.length > 3) {
+  const dateList = events => `<ul class="dashboard-milestones">${events.map(({ date, title, id }) => `
+    <li><time datetime="${date}">${planDateLabel(date)}</time><a href="${calendarHref(calendarTopic, date, id)}">${escapeTimelineText(title)}</a></li>`).join('')}</ul>`;
+  host.innerHTML = upcoming.length ? dateList(upcoming.slice(0, 1)) : `<p>${t.dashboardNoDates}</p>`;
+  if (upcoming.length > 1) {
     host.insertAdjacentHTML('beforeend', `<details ${showMore ? 'open' : ''}>
-      <summary>${t.dashboardMoreDates(upcoming.length - 3)}</summary>${dateList(upcoming.slice(3))}</details>`);
+      <summary>${t.dashboardMoreDates(upcoming.length - 1)}</summary>${dateList(upcoming.slice(1))}</details>`);
   }
 }
 
@@ -3977,12 +4215,11 @@ function renderDashboard() {
   if (refreshAfterExternalReset()) return;
   for (const topic of Object.keys(guideRoutes)) guideDates[topic] = loadGuideDates(topic);
   const t = copy();
-  const details = planDetails[language];
   const topic = calendarTopic;
   const routeTopic = legacyPages[guides[topic].id];
   const saved = loadSavedPlan(topic) || (topic === 'renew' ? loadSavedPlan('custom') : null);
-  const savedHref = saved?.topic === 'custom' ? '/?page=plan&view=saved&topic=custom#plan-result'
-    : '/?page=plan&topic=' + routeTopic + '&view=saved#plan-result';
+  const savedHref = saved?.topic === 'custom' ? '?page=plan&view=saved&topic=custom#plan-result'
+    : '?page=plan&topic=' + routeTopic + '&view=saved#plan-result';
   for (const link of document.querySelectorAll('[data-dashboard-topic]')) {
     if (link.dataset.dashboardTopic === topic) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -3996,28 +4233,27 @@ function renderDashboard() {
   dashboardChecklists.innerHTML = `<article class="dashboard-checklist">
     <details id="${listId}" class="nav-target" open>
       <summary class="dashboard-list-toggle">
-        <span class="tile">${icon(topic === 'renew' ? 'pass' : 'plane')}</span>
-        <span class="dashboard-list-title">${details.topics[topic]}</span>
-        <span class="dashboard-list-progress"><span id="dashboard-count-${topic}" data-ready-count></span>
+        <h2 class="dashboard-list-title" id="dashboard-progress-title">${t.dashboardProgress}</h2>
+        <span class="dashboard-list-progress"><span id="dashboard-count-${topic}" data-ready-count aria-live="polite" aria-atomic="true"></span>
           <progress aria-labelledby="dashboard-count-${topic}" id="dashboard-progress-${topic}" max="${items.length}" value="0"></progress>
         </span>
       </summary>
-      <div class="dashboard-list-body"><p>${t.docs}</p>${renderChecklist(topic, guideId)}</div>
+      <div class="dashboard-list-body">${renderChecklist(topic, guideId)}</div>
     </details>
   </article>`;
   for (const detail of dashboardChecklists.querySelectorAll('details[id]')) {
     if (checklistDisclosures.has(detail.id)) detail.open = checklistDisclosures.get(detail.id);
   }
-  dashboardChecklists.querySelectorAll('.dashboard-checklist').forEach(updateChecklistProgress);
+  updateChecklist(dashboardChecklists.querySelector('.dashboard-checklist'));
   calendarHost.innerHTML = renderGuidePlanner(calendarTopic);
   for (const field of calendarHost.querySelectorAll('[data-guide-date]')) {
-    field.value = guideDates[calendarTopic][field.dataset.guideDate] ?? '';
+    field.defaultValue = guideDates[calendarTopic][field.dataset.guideDate] ?? '';
   }
   updateGuidePlanner();
   renderGuideCalendar();
   renderUpcomingDates();
   const planAction = document.querySelector('#dashboard-plan-action');
-  planAction.href = saved ? savedHref : '/?page=plan&topic=' + routeTopic;
+  planAction.href = saved ? savedHref : '?page=plan&topic=' + routeTopic;
   planAction.querySelector('span').textContent = saved ? t.dashboardOpenPlan : t.dashboardStartPlan;
   document.querySelector('#dashboard-saved-plan').innerHTML = saved
     ? `<h3>${planTitle(saved)}</h3>
@@ -4029,6 +4265,40 @@ function renderDashboard() {
 
 const updatePlanner = isPlan ? initializePlanner() : null;
 if (isDashboard) {
+  document.querySelector('#dashboard-save-progress').addEventListener('click', () => {
+    if (refreshAfterExternalReset()) return;
+    const fields = [...calendarHost.querySelectorAll('[data-guide-date]')];
+    const invalid = fields.find(field => !field.validity.valid);
+    if (invalid) {
+      const editor = invalid.closest('details');
+      if (editor) editor.open = true;
+      invalid.reportValidity();
+      return;
+    }
+    let message = 'dashboardSaveFailed';
+    try {
+      // Keep changes from other tabs when a field has no unsaved local edit.
+      for (const input of dashboardChecklists.querySelectorAll('[data-doc]')) {
+        const key = checklistPrefix + input.dataset.doc;
+        if (input.checked !== input.defaultChecked || localStorage.getItem(key) === null) {
+          localStorage.setItem(key, input.checked ? '1' : '0');
+          input.defaultChecked = input.checked;
+        }
+      }
+      const dates = loadGuideDates(calendarTopic);
+      for (const field of fields) {
+        if (field.value === field.defaultValue) continue;
+        if (field.value) dates[field.dataset.guideDate] = field.value;
+        else delete dates[field.dataset.guideDate];
+      }
+      localStorage.setItem(guideDatePrefix + calendarTopic, JSON.stringify(dates));
+      renderDashboard();
+      message = 'dashboardProgressSaved';
+    } catch { /* Keep the current inputs available for another save attempt. */ }
+    const status = document.querySelector('#dashboard-progress-feedback');
+    status.dataset.copy = message;
+    status.textContent = copy()[message];
+  });
   if (!pageUrl.searchParams.has('topic') && location.hash === '#dashboard-plan-title') {
     calendarTopic = loadSavedPlan()?.topic === 'exit' ? 'exit' : 'renew';
   }
@@ -4038,43 +4308,9 @@ if (isDashboard) {
     const url = new URL(link.href);
     const day = url.searchParams.get('date');
     if (url.search === location.search && validGuideDate(day)) {
-      guideCalendarViews[calendarTopic] = { month: day.slice(0, 7), focusDay: day, selectedDay: day };
+      guideCalendarViews[calendarTopic] = { month: day.slice(0, 7), focusDay: day, selectedDay: day, eventId: url.searchParams.get('event') };
       renderGuideCalendar();
     }
-  });
-  const deleteDialog = document.querySelector('#dashboard-delete-dialog');
-  const deleteOpen = document.querySelector('#dashboard-delete-open');
-  const deleteStatus = document.querySelector('#dashboard-delete-status');
-  deleteOpen.addEventListener('click', () => {
-    deleteStatus.textContent = '';
-    deleteStatus.removeAttribute('data-copy');
-    deleteDialog.showModal();
-  });
-  document.querySelector('#dashboard-delete-cancel').addEventListener('click', () => deleteDialog.close());
-  deleteDialog.addEventListener('close', () => deleteOpen.focus({preventScroll:true}));
-  document.querySelector('#dashboard-delete-confirm').addEventListener('click', () => {
-    let message = 'dashboardDeleteFailed';
-    try {
-      removePersonalData(localStorage);
-      removePersonalData(sessionStorage);
-      const revision = crypto.randomUUID();
-      localStorage.setItem(dataRevisionKey, revision);
-      dataRevision = revision;
-      sessionStorage.setItem(dataRevisionKey, revision);
-      guideCalendarViews.renew = {};
-      guideCalendarViews.exit = {};
-      const url = new URL(location.href);
-      url.searchParams.delete('date');
-      url.searchParams.set('topic', legacyPages[guides[calendarTopic].id]);
-      url.hash = '';
-      history.replaceState(null, '', url);
-      message = 'dashboardDeleted';
-    } catch { /* The user can retry if the browser blocks storage changes. */ }
-    deleteDialog.close();
-    renderDashboard();
-    faqHighlighter.refresh();
-    deleteStatus.dataset.copy = message;
-    deleteStatus.textContent = copy()[message];
   });
   const list = document.querySelector('#dashboard-important');
   list.addEventListener('click', event => {
@@ -4095,8 +4331,48 @@ if (isDashboard) {
     if (event.persisted) renderDashboard();
   });
   window.addEventListener('storage', event => {
-    if (!event.key || event.key.startsWith(planStorageKey) || event.key.startsWith(checklistPrefix) || event.key.startsWith(guideDatePrefix)) renderDashboard();
+    if (!event.key || event.key.startsWith(planStorageKey) || event.key.startsWith(checklistPrefix) || event.key.startsWith(guideDatePrefix) || event.key.startsWith(calendarEntryPrefix)) renderDashboard();
     else if (event.key.startsWith(importantFaqPrefix) || event.key.startsWith(faqHighlightPrefix)) renderDashboardFaqs();
+  });
+}
+
+if (isDashboard || isSavedData) {
+  const deleteDialog = document.querySelector('#dashboard-delete-dialog');
+  const deleteOpen = document.querySelector(isDashboard ? '#dashboard-remove-data' : '#dashboard-delete-open');
+  const deleteStatus = document.querySelector(isDashboard ? '#dashboard-progress-feedback' : '#dashboard-delete-status');
+  deleteOpen.addEventListener('click', () => {
+    deleteStatus.textContent = '';
+    deleteStatus.removeAttribute('data-copy');
+    deleteDialog.showModal();
+  });
+  document.querySelector('#dashboard-delete-cancel').addEventListener('click', () => deleteDialog.close());
+  deleteDialog.addEventListener('close', () => deleteOpen.focus({preventScroll:true}));
+  document.querySelector('#dashboard-delete-confirm').addEventListener('click', () => {
+    let message = 'dashboardDeleteFailed';
+    try {
+      removePersonalData(localStorage);
+      removePersonalData(sessionStorage);
+      const revision = crypto.randomUUID();
+      localStorage.setItem(dataRevisionKey, revision);
+      dataRevision = revision;
+      sessionStorage.setItem(dataRevisionKey, revision);
+      message = 'dashboardDeleted';
+    } catch { /* The user can retry if the browser blocks storage changes. */ }
+    deleteDialog.close();
+    if (isDashboard) {
+      if (message === 'dashboardDeleted') {
+        guideCalendarViews.renew = {};
+        guideCalendarViews.exit = {};
+        const url = new URL(location.href);
+        url.searchParams.delete('date');
+        url.searchParams.delete('event');
+        history.replaceState(history.state, '', url);
+      }
+      renderDashboard();
+    }
+    faqHighlighter.refresh();
+    deleteStatus.dataset.copy = message;
+    deleteStatus.textContent = copy()[message];
   });
 }
 
@@ -4120,6 +4396,7 @@ function renderLanguage() {
     renderDashboard();
     document.title = copy().navDashboard + ' | Global Mobility';
   }
+  if (isSavedData) document.title = copy().dashboardDataSettings + ' | Global Mobility';
   if (isPlan) updatePlanner();
   if (isFaq) {
     renderFaqQuestions();
@@ -4165,49 +4442,7 @@ if (isFaq) {
   requestAnimationFrame(() => revealDestination()?.scrollIntoView());
 }
 
-async function showZipDownload() {
-  const filename = 'rmit-global-mobility.zip';
-  const title = language === 'en' ? 'Download the website ZIP' : 'Tải bản ZIP của website';
-  const loading = language === 'en' ? 'Preparing your download…' : 'Đang chuẩn bị file tải…';
-  const failed = language === 'en' ? 'The ZIP could not be loaded. Reload to try again.' : 'Chưa tải được file ZIP. Bạn thử tải lại trang nhé.';
-  const main = document.querySelector('#main');
-  const panel = document.createElement('section');
-  panel.className = 'wrap page-content page-content-narrow';
-  panel.innerHTML = `<div class="page-heading"><h1>${title}</h1><p role="status">${loading}</p></div>`;
-  const status = panel.querySelector('[role="status"]');
-  for (const child of main.children) child.hidden = true;
-  main.append(panel);
-  consultationShortcut.remove();
-  try {
-    // The preview server already serves this optional logo asset. Its private PNG chunk carries the export.
-    const response = await fetch('/rmit-global-mobility.png?export=20261207');
-    if (!response.ok) throw new Error('Export asset unavailable');
-    const buffer = await response.arrayBuffer();
-    const view = new DataView(buffer);
-    const bytes = new Uint8Array(buffer);
-    const decoder = new TextDecoder();
-    for (let offset = 8; offset + 12 <= bytes.length;) {
-      const length = view.getUint32(offset);
-      const end = offset + 12 + length;
-      if (end > bytes.length) break;
-      if (decoder.decode(bytes.subarray(offset + 4, offset + 8)) === 'rmIt') {
-        const archive = bytes.subarray(offset + 8, end - 4);
-        const link = document.createElement('a');
-        link.className = 'button qa-link rounded-action';
-        link.href = URL.createObjectURL(new Blob([archive], { type: 'application/zip' }));
-        link.download = filename;
-        link.textContent = filename;
-        status.textContent = language === 'en' ? 'Your ZIP is ready.' : 'File ZIP đã sẵn sàng.';
-        status.after(link);
-        link.click();
-        return;
-      }
-      offset = end;
-    }
-    throw new Error('Export archive missing');
-  } catch {
-    status.textContent = failed;
-  }
+// Existing author download links point to the current release.
+if (pageUrl.searchParams.get('download') === 'rmit-global-mobility.zip') {
+  location.replace('https://github.com/ppthaonhi/wil-a3/archive/refs/heads/main.zip');
 }
-
-if (pageUrl.searchParams.get('download') === 'rmit-global-mobility.zip') void showZipDownload();

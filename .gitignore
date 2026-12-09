@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+consultation-private/
+*.sqlite*
+*.gguf

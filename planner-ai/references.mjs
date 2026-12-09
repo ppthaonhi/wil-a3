@@ -1,4 +1,4 @@
-import material from '../mobility/content.js';
+import material from '../docs/content.js';
 
 const {englishGuides, homeJourneys, faqEntries, guideChecklists, checklistSources, ui, planDetails} = material;
 

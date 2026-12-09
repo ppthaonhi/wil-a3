@@ -12,8 +12,6 @@ const files = new Map([
   ['app.js', 'text/javascript; charset=utf-8'],
   ['hero.svg', 'image/svg+xml'],
   ['rmit-global-mobility.svg', 'image/svg+xml'],
-  ['rmit-global-mobility.png', 'image/png'],
-  ['cues.json', 'application/json; charset=utf-8'],
   ['narration.mp3', 'audio/mpeg']
 ]);
 
@@ -28,9 +26,14 @@ export function createMobilityServer(consultation = configuredConsultationServic
     }
     if (pathname.startsWith('/api/consultation/')) return consultation.handle(request, response, pathname);
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405).end();
-    const name = ['/', '/contact', '/contact/', '/status', '/status/'].includes(pathname) ? 'index.html' : pathname.slice(1);
+    if (/^\/(contact|status)\/?$/.test(pathname)) {
+      const params = new URL(request.url, 'http://localhost').searchParams;
+      params.set('page', pathname.split('/')[1]);
+      return response.writeHead(302, {Location: '/?' + params.toString()}).end();
+    }
+    const name = pathname === '/' ? 'index.html' : pathname.slice(1);
     if (!files.has(name)) return response.writeHead(404).end();
-    const path = fileURLToPath(new URL('./mobility/' + name, import.meta.url));
+    const path = fileURLToPath(new URL('./docs/' + name, import.meta.url));
     const { size } = statSync(path);
     const headers = {'Content-Type': files.get(name), 'Accept-Ranges': 'bytes'};
     const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range || '');
