@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=44"><script src="./content.js?v=38" defer></script><script src="./app.js?v=43" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=45"><script src="./content.js?v=39" defer></script><script src="./app.js?v=44" defer></script></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -78,6 +78,10 @@
     </div>
   </div>
 </header>
+<a class="help-shortcut" href="?page=contact#staff-support-portal">
+  <span class="help-shortcut-icon" aria-hidden="true"><svg><use href="#i-forum"/></svg></span>
+  <span class="help-shortcut-label" data-copy="needHelp">Need help?</span>
+</a>
 <main id="main">
 <div id="home-page">
   <section class="hero nav-target" id="gioi-thieu" aria-labelledby="home-title">
@@ -113,11 +117,12 @@
           </ul>
         </nav>
       </div>
-      <div class="hero-mascots" role="img" data-label="art" aria-label="Two Global Mobility cats in red badges bow in greeting">
+      <div class="hero-mascots" role="img" data-label="art" aria-label="Two Global Mobility cats in white polos, one wearing a navy bow tie">
         <span class="mascot-orbit" aria-hidden="true"></span>
         <span class="mascot-plane" aria-hidden="true"><svg><use href="#i-plane"/></svg></span>
-        <img class="hero-mascot hero-mascot-left" src="./hero.svg" alt="" width="1536" height="1024" decoding="async">
-        <img class="hero-mascot hero-mascot-right" src="./hero.svg" alt="" width="1536" height="1024" decoding="async">
+        <div class="mascot-stage" aria-hidden="true">
+          <img class="hero-mascot-image" src="./mascots.webp" data-greeting="./mascots-greeting.webp" alt="" width="880" height="740" decoding="async">
+        </div>
         <span class="mascot-spark mascot-spark-left" aria-hidden="true"></span>
         <span class="mascot-spark mascot-spark-right" aria-hidden="true"></span>
       </div>
@@ -463,7 +468,7 @@
       <h1 id="mobility-contact-title" data-copy="mobilityContactTitle">Contact Global Mobility</h1>
       <p data-copy="mobilityContactIntro">Find contact details and support for document renewal, exit visas and repatriation flights.</p>
     </div>
-    <section class="page-panel staff-support-panel" id="staff-support-portal" aria-labelledby="staff-support-portal-title">
+    <section class="page-panel staff-support-panel" id="staff-support-portal" aria-labelledby="staff-support-portal-title" tabindex="-1">
       <h2 id="staff-support-portal-title" data-copy="staffSupportLink">Service Connect / People Support</h2>
       <p data-copy="contactStaff">Submit a request through Service Connect / People Support for assistance with document renewal, exit visas or repatriation.</p>
       <p data-copy="staffSupportInstructions">Sign in with your RMIT staff account and select People Support. Include the procedure you need help with and any relevant deadlines.</p>

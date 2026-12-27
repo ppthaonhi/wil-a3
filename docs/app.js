@@ -190,19 +190,26 @@ for (const [page, current] of Object.entries(navPages)) {
   if (current) document.querySelector('#nav-' + page).setAttribute('aria-current', 'page');
 }
 
-if (isHome) {
-  const mascots = document.querySelector('.hero-mascots');
-  const mascot = mascots.querySelector('img');
-  const greet = () => {
-    const visibility = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.35) return;
-      mascots.classList.add('mascots-greeting');
-      visibility.disconnect();
-    }, { threshold: 0.35 });
-    visibility.observe(mascots);
-  };
-  if (mascot.complete && mascot.naturalWidth) greet();
-  else mascot.addEventListener('load', greet, { once: true });
+if (isHome && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const poster = document.querySelector('.hero-mascot-image');
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .35) return;
+    visibility.disconnect();
+    if (motion.matches) return;
+    const greeting = new Image(poster.width, poster.height);
+    greeting.className = poster.className;
+    greeting.alt = '';
+    greeting.decoding = 'async';
+    greeting.addEventListener('load', () => {
+      if (!motion.matches) poster.replaceWith(greeting);
+    }, { once: true });
+    greeting.src = poster.dataset.greeting;
+    motion.addEventListener('change', () => {
+      if (motion.matches && greeting.isConnected) greeting.replaceWith(poster);
+    });
+  }, { threshold: .35 });
+  if (!motion.matches) visibility.observe(poster);
 }
 
 const faqTopicSelect = document.querySelector('#faq-topic-select');
