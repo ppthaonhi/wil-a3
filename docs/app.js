@@ -2,13 +2,13 @@ const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 const guides = {
   renew: {
-    id: 'gia-han', title: 'Gia hạn giấy phép lao động, visa & TRC',
+    id: 'gia-han', title: 'Gia hạn giấy phép lao động, thị thực và thẻ tạm trú',
     intro: 'Bắt đầu chuẩn bị trước khi giấy tờ hết hạn và đối chiếu các yêu cầu trong email của Global Mobility.',
     reminders: [
       ['calendar', 'Bắt đầu chuẩn bị gia hạn từ sớm, trước khi giấy tờ hết hạn.'],
       ['mail', 'Global Mobility sẽ gửi hướng dẫn gia hạn qua email.'],
       ['pass', 'Trao đổi với Global Mobility về mọi kế hoạch đi lại trước khi bắt đầu gia hạn.'],
-      ['flight', 'Không đi lại trong thời gian xử lý hồ sơ visa hoặc thẻ tạm trú (TRC).']
+      ['flight', 'Không đi lại trong thời gian xử lý hồ sơ thị thực hoặc thẻ tạm trú (TRC).']
     ],
     stageDetails: [
       { symbol: 'file', owner: 'guideEmployee', previousStep: 1 },
@@ -19,12 +19,12 @@ const guides = {
     steps: [
       [
         'Chuẩn bị',
-        'So sánh ngày hết hạn trên hộ chiếu, giấy phép lao động và visa hoặc TRC. Thẻ tạm trú mới phải hết hạn trước hộ chiếu ít nhất 30 ngày. Báo Global Mobility nếu bạn vừa đổi hộ chiếu hoặc sắp đi xa.',
+        'So sánh ngày hết hạn trên hộ chiếu, giấy phép lao động và thị thực hoặc TRC. Thẻ tạm trú mới phải hết hạn trước hộ chiếu ít nhất 30 ngày. Thông báo cho Global Mobility nếu bạn vừa đổi hộ chiếu hoặc có chuyến đi sắp tới.',
         'Nếu làm TRC, nên chụp ảnh khoảng một tuần trước hạn gửi trong email để kịp in lại. Chuẩn bị hai ảnh mới 2 × 3 cm, dán một ảnh vào mẫu NA8 và để rời ảnh còn lại. Hỏi Global Mobility trước khi đặt lịch khám hoặc chuẩn bị giấy tờ cho người phụ thuộc.'
       ],
-      ['Phối hợp gia hạn', 'Global Mobility thường làm thủ tục giấy phép lao động trước. Với TRC do cơ quan bảo lãnh, cơ quan chuẩn bị mẫu NA6. Bạn khai mẫu NA8, chuẩn bị hộ chiếu gốc và giấy tờ chứng minh diện cấp thẻ, chẳng hạn giấy phép lao động hoặc xác nhận miễn giấy phép. Hỏi nhóm về giấy tờ chứng minh quan hệ cho từng người phụ thuộc.'],
+      ['Phối hợp gia hạn', 'Global Mobility thường làm thủ tục giấy phép lao động trước. Với TRC do cơ quan bảo lãnh, cơ quan chuẩn bị mẫu NA6. Bạn khai mẫu NA8, chuẩn bị hộ chiếu gốc và giấy tờ chứng minh diện cấp thẻ, chẳng hạn giấy phép lao động hoặc xác nhận miễn giấy phép. Liên hệ Global Mobility để xác nhận giấy tờ chứng minh quan hệ cho từng người phụ thuộc.'],
       ['Xử lý hồ sơ', 'Bàn giao hộ chiếu gốc khi Global Mobility yêu cầu và lưu giấy hẹn hoặc mã hồ sơ. Thời gian xử lý TRC là 5 ngày làm việc kể từ khi cơ quan xuất nhập cảnh nhận đủ hồ sơ. Khi lên lịch đi lại, tính thêm thời gian bàn giao, bổ sung và nhận kết quả.'],
-      ['Theo dõi hướng dẫn', 'Theo dõi email, phản hồi sớm khi được yêu cầu bổ sung hồ sơ và làm theo hướng dẫn đi lại trong thời gian xử lý. Khi được duyệt, đến nhận lại hộ chiếu cùng visa hoặc TRC rồi kiểm tra họ tên, số hộ chiếu và ngày hết hạn.']
+      ['Theo dõi hướng dẫn', 'Theo dõi email, phản hồi sớm khi được yêu cầu bổ sung hồ sơ và làm theo hướng dẫn đi lại trong thời gian xử lý. Khi được duyệt, đến nhận lại hộ chiếu cùng thị thực hoặc TRC rồi kiểm tra họ tên, số hộ chiếu và ngày hết hạn.']
     ],
     timing: 'Mốc xử lý tham khảo sau khi cơ quan nhận đủ hồ sơ: gia hạn giấy phép lao động trong 5 ngày làm việc theo Điều 29 Nghị định 393/2026/NĐ-CP, cấp TRC hoặc xử lý thị thực theo các thủ tục liên kết trong 5 ngày làm việc. Cần tính thêm thời gian chuẩn bị, bàn giao và bổ sung hồ sơ.',
     links: [
@@ -34,12 +34,12 @@ const guides = {
     ]
   },
   exit: {
-    id: 'xuat-nhap-canh', title: 'Visa xuất cảnh & chuyến bay hồi hương',
-    intro: 'Global Mobility hỗ trợ visa xuất cảnh và sắp xếp vé hồi hương cho nhân viên đủ điều kiện.',
+    id: 'xuat-nhap-canh', title: 'Thị thực xuất cảnh và chuyến bay hồi hương',
+    intro: 'Global Mobility hỗ trợ thủ tục xin thị thực xuất cảnh và sắp xếp chuyến bay hồi hương cho nhân viên đủ điều kiện.',
     reminders: [
       ['calendar', 'Thống nhất ngày làm việc cuối và các mốc xuất cảnh với Global Mobility.'],
       ['flight', 'Nếu đủ điều kiện, Global Mobility sẽ đặt vé hồi hương qua nhà cung cấp do RMIT chỉ định.'],
-      ['pass', 'Bàn giao hộ chiếu và tạm dừng đi lại trong và ngoài nước khi hồ sơ visa xuất cảnh đang được xử lý.'],
+      ['pass', 'Bàn giao hộ chiếu và tạm dừng đi lại trong và ngoài nước khi hồ sơ thị thực xuất cảnh đang được xử lý.'],
       ['exit', 'Hoàn tất các thủ tục cần thiết trước khi rời Việt Nam.']
     ],
     stageDetails: [
@@ -50,15 +50,15 @@ const guides = {
     ],
     steps: [
       [
-        'Lên kế hoạch trước',
-        'Xác nhận ngày làm việc cuối và các mốc xuất cảnh với Global Mobility. Nếu chủ động nghỉ việc, nhờ nhóm xác nhận điều kiện hỗ trợ về hợp đồng có thời hạn và ít nhất 12 tháng làm việc. Xem phần hỏi đáp nếu RMIT Vietnam chấm dứt hợp đồng.',
+        'Xác nhận kế hoạch xuất cảnh',
+        'Xác nhận ngày làm việc cuối và các mốc xuất cảnh với Global Mobility. Nếu chủ động nghỉ việc, nhờ nhóm xác nhận điều kiện hỗ trợ về hợp đồng có thời hạn và ít nhất 12 tháng làm việc. Xem phần hỏi đáp nếu RMIT Việt Nam chấm dứt hợp đồng.',
         'Nếu đủ điều kiện hỗ trợ hồi hương, bạn sẽ nhận hướng dẫn qua email. Gửi sớm hộ chiếu, TRC, biểu mẫu, đăng ký tạm trú và giấy tờ của người phụ thuộc đi cùng theo yêu cầu.'
       ],
       ['Sắp xếp chuyến bay hồi hương', 'Global Mobility phải đặt vé qua nhà cung cấp do RMIT chỉ định. Nếu đủ điều kiện, nhóm đặt vé phổ thông một chiều cho bạn và người phụ thuộc trực tiếp đã được duyệt về quốc gia theo quốc tịch của bạn. Nếu có nhiều quốc tịch, RMIT căn cứ vào quốc tịch đã dùng để xin giấy phép lao động do RMIT bảo lãnh.'],
-      ['Hoàn tất thủ tục xuất cảnh', 'Global Mobility chuẩn bị và nộp hồ sơ xin visa xuất cảnh nếu cần. Bạn bàn giao hộ chiếu và tạm dừng đi lại cả trong và ngoài nước trong thời gian xử lý. Nếu đổi chuyến bay, nhờ nhóm kiểm tra giấy tờ cư trú còn hiệu lực đến ngày đi mới trước khi đổi vé. Nhóm sẽ xác nhận lịch đi khi visa được duyệt.'],
-      ['Rời Việt Nam', 'Rời Việt Nam sau khi hoàn tất thủ tục, nhận lại hộ chiếu và kiểm tra giấy tờ của những người đi cùng. Theo hướng dẫn hồi hương của RMIT, chuyến bay phải khởi hành trước khi visa xuất cảnh hết hạn nếu bạn cần visa này, và muộn nhất 15 ngày sau ngày làm việc cuối cùng.']
+      ['Hoàn tất thủ tục xuất cảnh', 'Global Mobility chuẩn bị và nộp hồ sơ xin thị thực xuất cảnh nếu cần. Bạn bàn giao hộ chiếu và tạm dừng đi lại cả trong và ngoài nước trong thời gian xử lý. Nếu đổi chuyến bay, nhờ nhóm kiểm tra giấy tờ cư trú còn hiệu lực đến ngày đi mới trước khi đổi vé. Nhóm sẽ xác nhận lịch đi khi thị thực được duyệt.'],
+      ['Rời Việt Nam', 'Rời Việt Nam sau khi hoàn tất thủ tục, nhận lại hộ chiếu và kiểm tra giấy tờ của những người đi cùng. Theo hướng dẫn hồi hương của RMIT, chuyến bay phải khởi hành trước khi thị thực xuất cảnh hết hạn nếu bạn cần thị thực này, và muộn nhất 15 ngày sau ngày làm việc cuối cùng.']
     ],
-    timing: 'Hỏi Global Mobility về thời gian xử lý visa xuất cảnh cho hồ sơ của bạn trước khi chốt ngày bay.',
+    timing: 'Vui lòng liên hệ Global Mobility để xác nhận thời gian xử lý hồ sơ xin thị thực xuất cảnh trước khi xác nhận ngày bay.',
     links: []
   }
 };
@@ -241,7 +241,7 @@ function currentHighlightPage() {
   return 'home';
 }
 function highlightPageLabel(page, lang) {
-  return ui[lang][highlightPages[page][1]] || 'Plan with AI';
+  return ui[lang][highlightPages[page][1]] || ui[lang].navPlan;
 }
 
 function isImportantFaq(id) {
