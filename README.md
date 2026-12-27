@@ -2,7 +2,7 @@
 
 [Mở website trên GitHub Pages](https://ppthaonhi.github.io/wil-a3/)
 
-GitHub Pages phục vụ giao diện trong thư mục `docs`. Dashboard, lịch, checklist và xuất lịch trình chạy trong trình duyệt. Phần AI, gửi email và tra cứu yêu cầu sử dụng máy chủ Node.js bên dưới.
+GitHub Pages phục vụ giao diện trong thư mục `docs`. Dashboard, lịch, checklist và xuất lịch trình chạy trong trình duyệt. AI và tính năng gửi đề xuất câu hỏi sử dụng máy chủ Node.js bên dưới. Nhân viên gửi yêu cầu hỗ trợ qua Service Connect / People Support.
 
 ## Chạy trên máy
 
@@ -12,7 +12,7 @@ Mở Terminal tại thư mục chứa `README.md` và `server.mjs`. Dùng Node.j
 node server.mjs
 ```
 
-Mở `http://localhost:3000`. Bạn có thể dùng Dashboard, lịch, checklist và tạo lịch trình ngay. Để nhận hướng dẫn từ model, chọn một cách cấu hình AI bên dưới. Nếu cần gửi email tư vấn và gợi ý câu hỏi, đặt `RESEND_API_KEY` và `CONSULTATION_FROM` trên máy chủ rồi khởi động lại.
+Mở `http://localhost:3000`. Bạn có thể dùng Dashboard, lịch, checklist và tạo lịch trình ngay. Để nhận hướng dẫn từ model, chọn một cách cấu hình AI bên dưới. Để bật tính năng gửi đề xuất câu hỏi qua email, đặt `RESEND_API_KEY` và `CONSULTATION_FROM` trên máy chủ rồi khởi động lại.
 
 ## Lịch trình cá nhân trên Plan with AI
 

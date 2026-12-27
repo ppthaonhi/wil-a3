@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=43"><script src="./content.js?v=37" defer></script><script src="./app.js?v=42" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=44"><script src="./content.js?v=38" defer></script><script src="./app.js?v=43" defer></script></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -73,16 +73,11 @@
       </nav>
       <div class="header-tools">
         <a class="header-plan" id="nav-plan" href="?page=plan"><svg aria-hidden="true"><use href="#i-plan-assistant"/></svg><span data-copy="navPlan">Plan with AI</span></a>
-        <a class="header-track" id="nav-status" href="?page=status" data-label="consultationTrack" aria-label="Track a request"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-copy="navStatus">Track a request</span></a>
         <div class="language" data-label="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button></div>
       </div>
     </div>
   </div>
 </header>
-<button class="consultation-shortcut" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" hidden>
-  <span class="consultation-shortcut-icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
-  <span class="consultation-shortcut-label" data-copy="consultationShortcut">Request a consultation</span>
-</button>
 <main id="main">
 <div id="home-page">
   <section class="hero nav-target" id="gioi-thieu" aria-labelledby="home-title">
@@ -160,9 +155,9 @@
         </li>
         <li>
           <svg aria-hidden="true"><use href="#i-mail"/></svg>
-          <h3 data-copy="homeConsultTitle">Contact Global Mobility</h3>
-          <p data-copy="homeConsultBody">When you request a consultation, include the stage you have reached and any relevant deadlines.</p>
-          <button class="staff-portal-link preparation-consultation" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" data-copy="consultationShortcut">Request a consultation</button>
+          <h3 data-copy="homeConsultTitle">Request staff support</h3>
+          <p data-copy="homeConsultBody">If you need help with a procedure, submit a request through Service Connect / People Support.</p>
+          <a class="staff-portal-link" href="?page=contact#staff-support-portal" data-copy="staffSupportLink">Service Connect / People Support</a>
         </li>
       </ul>
     </div>
@@ -365,7 +360,6 @@
         </div>
       </div>
     </div>
-    <a class="guide-detail-link dashboard-mobile-track" href="?page=status"><svg aria-hidden="true"><use href="#i-search"/></svg><span data-copy="consultationTrackTitle"></span></a>
   </section>
 </div>
 <div id="saved-data-page" hidden>
@@ -392,7 +386,7 @@
       <div id="guide-body"></div>
       <div class="guide-resources">
         <a class="button qa-link" href="?page=faq" data-copy="faqTitle">Frequently asked questions</a>
-        <button class="guide-mobile-consult button red rounded-action" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog" data-copy="consultationShortcut">Request a consultation</button>
+        <a class="button qa-link" href="?page=contact#staff-support-portal" data-copy="staffSupportLink">Service Connect / People Support</a>
         <button class="staff-portal-link guide-film" id="open-film" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-copy="openFilm">Watch the procedure overview</span></button>
       </div>
     </section>
@@ -468,8 +462,13 @@
     <div class="page-heading">
       <h1 id="mobility-contact-title" data-copy="mobilityContactTitle">Contact Global Mobility</h1>
       <p data-copy="mobilityContactIntro">Find contact details and support for document renewal, exit visas and repatriation flights.</p>
-      <button class="button red rounded-action" type="button" data-open-consultation aria-haspopup="dialog" aria-controls="consultation-dialog"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-copy="consultationShortcut">Request a consultation</span></button>
     </div>
+    <section class="page-panel staff-support-panel" id="staff-support-portal" aria-labelledby="staff-support-portal-title">
+      <h2 id="staff-support-portal-title" data-copy="staffSupportLink">Service Connect / People Support</h2>
+      <p data-copy="contactStaff">Submit a request through Service Connect / People Support for assistance with document renewal, exit visas or repatriation.</p>
+      <p data-copy="staffSupportInstructions">Sign in with your RMIT staff account and select People Support. Include the procedure you need help with and any relevant deadlines.</p>
+      <a class="button red rounded-action" href="https://www.rmit.edu.vn/vnstaff/service-connect" data-copy="staffPortalLink">Open Service Connect</a>
+    </section>
     <div class="mobility-campuses">
       <section class="page-panel" aria-labelledby="mobility-saigon">
         <h2 id="mobility-saigon"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-copy="mobilitySaigon">Saigon South Campus</span></h2>
@@ -494,7 +493,6 @@
       <section class="page-panel" id="contact-details" aria-labelledby="contact-details-title">
         <h2 id="contact-details-title" data-copy="contactDetailsHeading">Contact details</h2>
         <ul>
-          <li><span data-copy="consultationDemoRecipient">Demonstration inbox</span> · <a id="consultation-recipient" class="staff-portal-link" href="mailto:s3967528@rmit.edu.vn">s3967528@rmit.edu.vn</a></li>
           <li><span data-copy="mobilitySaigonSwitchboard">Saigon South switchboard</span> · <a class="staff-portal-link" href="tel:+842837761300">+84 28 3776 1300</a></li>
           <li><span data-copy="mobilityHanoiSwitchboard">Hanoi switchboard</span> · <a class="staff-portal-link" href="tel:+842437261460">+84 24 3726 1460</a></li>
         </ul>
@@ -509,34 +507,6 @@
         </ul>
       </section>
     </div>
-  </section>
-</div>
-<div id="request-status-page" hidden>
-  <section class="wrap page-content page-content-narrow request-status-section" aria-labelledby="request-status-title">
-    <div class="page-heading">
-      <h1 id="request-status-title" data-copy="consultationTrackTitle">Track your consultation request</h1>
-      <p data-copy="consultationTrackIntro">Enter your request reference and work email address to check the delivery status of your demonstration request.</p>
-    </div>
-    <form id="request-status-form" class="consultation-form page-panel" method="post">
-      <div class="consultation-fields">
-        <div class="status-reference-field">
-          <label for="status-reference" data-copy="consultationReference">Request reference</label>
-          <input id="status-reference" name="reference" placeholder="GM-…" autocapitalize="characters" spellcheck="false" maxlength="19" aria-describedby="status-reference-hint" required>
-          <p class="consultation-hint" id="status-reference-hint" data-copy="consultationReferenceHint">The reference starts with GM- and appears in the request confirmation.</p>
-        </div>
-        <label><span data-copy="consultationEmail">Work email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-      </div>
-      <button class="button red rounded-action" type="submit" data-copy="consultationCheck">Check status</button>
-      <p id="request-status-message" class="consultation-status" role="status"></p>
-    </form>
-    <section id="request-status-result" class="consultation-draft" aria-labelledby="request-status-result-title" hidden>
-      <h2 id="request-status-result-title" tabindex="-1" data-copy="consultationTrackResult">Request delivery status</h2>
-      <p><strong id="status-result-reference"></strong> · <time id="status-result-date"></time></p>
-      <dl class="request-status-steps">
-        <div><dt data-copy="consultationToTeam">Demonstration request email</dt><dd id="status-team"></dd></div>
-        <div><dt data-copy="consultationReceipt">Acknowledgement email</dt><dd id="status-confirmation"></dd></div>
-      </dl>
-    </section>
   </section>
 </div>
 </main>
@@ -557,11 +527,12 @@
   <div class="wrap contact-grid">
     <div class="contact-intro">
       <h2 id="contact-title"><a href="?page=contact" data-copy="contactTitle">Contact</a></h2>
-      <p data-copy="contactIntro">For assistance with work permits, visas or repatriation flights, contact Global Mobility.</p>
+      <p data-copy="contactIntro">Find staff support and RMIT Vietnam contact details.</p>
     </div>
     <section class="contact-staff" aria-labelledby="staff-support">
       <h3 id="staff-support"><svg aria-hidden="true"><use href="#i-mail"/></svg> Global Mobility</h3>
-      <p data-copy="contactStaff">For enquiries about your documents, reply to the email you received from Global Mobility. To request repatriation support, submit a request through Service Connect / People Support.</p>
+      <p data-copy="contactStaff">Submit a request through Service Connect / People Support for assistance with document renewal, exit visas or repatriation.</p>
+      <a href="?page=contact#staff-support-portal" data-copy="staffSupportLink">Service Connect / People Support</a>
     </section>
     <section class="contact-rmit" aria-labelledby="rmit-contact">
       <h3 id="rmit-contact">RMIT Vietnam</h3>
@@ -689,51 +660,6 @@
         <button class="staff-portal-link" type="button" id="photo-retake" data-copy="photoRetake" hidden></button>
       </div>
       <p class="photo-privacy" data-copy="photoPrivacy"></p>
-    </div>
-  </div>
-</dialog>
-<dialog class="consultation-dialog" id="consultation-dialog" aria-labelledby="consultation-title">
-  <div class="consultation-section">
-    <div class="consultation-heading">
-      <h2 id="consultation-title" data-copy="consultationTitle">Request a consultation</h2>
-      <button class="consultation-close" type="button" data-label="consultationClose" aria-label="Close the consultation form" autofocus>×</button>
-    </div>
-    <p id="consultation-intro" data-copy="consultationDirectIntro">Use this demonstration form to submit a consultation request and receive an email acknowledgement.</p>
-    <form class="consultation-form" id="consultation-form" method="post" aria-describedby="consultation-intro">
-      <div class="consultation-fields">
-        <label><span data-copy="consultationName">Full name</span><input name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" required></label>
-        <label><span data-copy="consultationEmail">Work email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-      </div>
-      <fieldset>
-        <legend data-copy="consultationTopic">Topic</legend>
-        <div class="consultation-topics">
-          <label><input type="radio" name="topic" value="renew" required><span data-copy="contactRenew">Work permit, visa or temporary residence card renewal</span></label>
-          <label><input type="radio" name="topic" value="exit" required><span data-copy="contactRepatriation">Exit visa or repatriation flight</span></label>
-        </div>
-      </fieldset>
-      <div class="consultation-fields">
-        <label><span data-copy="consultationDate">Preferred date (optional)</span><input name="date" type="date"></label>
-      </div>
-      <div class="consultation-extra" id="consultation-extra" hidden>
-        <label for="consultation-details" data-copy="consultationDetails">Details of your enquiry</label>
-        <textarea id="consultation-details" name="details" rows="4" maxlength="2000" aria-describedby="consultation-details-hint"></textarea>
-        <p class="consultation-hint" id="consultation-details-hint" data-copy="consultationDetailsHint">Include the stage you have reached and any relevant deadlines.</p>
-        <label for="consultation-image" data-copy="consultationImage">Attach an image (optional)</label>
-        <input id="consultation-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="consultation-image-hint">
-        <p class="consultation-hint" id="consultation-image-hint" data-copy="consultationImageHint">One JPG, PNG or WebP, up to 3 MB. Cover personal information in the image.</p>
-        <button class="staff-portal-link consultation-remove-image" id="consultation-remove-image" type="button" data-copy="consultationRemoveImage" hidden>Remove image</button>
-      </div>
-      <div class="consultation-actions">
-        <button id="consultation-submit" class="button red rounded-action" type="submit" data-copy="consultationSend" disabled>Send request</button>
-      </div>
-      <p id="consultation-submit-status" class="consultation-status" role="status"></p>
-    </form>
-    <div id="consultation-received" class="consultation-draft" hidden>
-      <h3 id="consultation-received-title" tabindex="-1" data-copy="consultationReceived">Request received</h3>
-      <p data-copy="consultationReceivedNote">Your emails are being processed. Keep the reference to check delivery progress.</p>
-      <p class="consultation-inbox-note" data-copy="consultationInboxNote">Check your inbox for the acknowledgement email. If you cannot find it, check your junk or spam folder.</p>
-      <p><span data-copy="consultationReference">Request reference</span> · <strong id="consultation-reference"></strong></p>
-      <a id="consultation-received-link" class="staff-portal-link" href="?page=status" data-copy="consultationTrack">Track a request</a>
     </div>
   </div>
 </dialog>

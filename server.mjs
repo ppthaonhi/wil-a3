@@ -24,12 +24,14 @@ export function createMobilityServer(consultation = configuredConsultationServic
         .catch(() => { if (!response.headersSent) response.writeHead(503); response.end(); });
       return;
     }
-    if (pathname.startsWith('/api/consultation/')) return consultation.handle(request, response, pathname);
+    if (pathname === '/api/consultation/forum-suggestions') return consultation.handle(request, response, pathname);
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405).end();
     if (/^\/(contact|status)\/?$/.test(pathname)) {
       const params = new URL(request.url, 'http://localhost').searchParams;
-      params.set('page', pathname.split('/')[1]);
-      return response.writeHead(302, {Location: '/?' + params.toString()}).end();
+      const oldStatusPage = pathname.startsWith('/status');
+      params.set('page', 'contact');
+      if (oldStatusPage) params.delete('reference');
+      return response.writeHead(302, {Location: '/?' + params.toString() + (oldStatusPage ? '#staff-support-portal' : '')}).end();
     }
     const name = pathname === '/' ? 'index.html' : pathname.slice(1);
     if (!files.has(name)) return response.writeHead(404).end();

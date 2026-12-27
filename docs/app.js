@@ -121,8 +121,14 @@ function preferredLanguage(fallback = 'en') {
 let language = preferredLanguage();
 const copy = () => ui[language];
 const pageUrl = new URL(location.href);
+// Send previous tracking links to the current staff support instructions.
+if (pageUrl.searchParams.get('page') === 'status') {
+  pageUrl.searchParams.set('page', 'contact');
+  pageUrl.searchParams.delete('reference');
+  pageUrl.hash = 'staff-support-portal';
+  history.replaceState(history.state, '', pageUrl);
+}
 const isContact = pageUrl.searchParams.get('page') === 'contact';
-const isRequestStatus = pageUrl.searchParams.get('page') === 'status';
 const onGitHubPages = location.hostname.endsWith('.github.io');
 const guidePages = new Map([['visa-renewal', 'renew'], ['departure', 'exit']]);
 const legacyPages = { 'gia-han': 'visa-renewal', 'xuat-nhap-canh': 'departure', faq: 'faq' };
@@ -162,7 +168,7 @@ function guideFromUrl(url) {
 }
 let activeGuide = rootPage ? guideFromUrl(pageUrl) : undefined;
 const isGuidePage = rootPage === 'guides' || Boolean(activeGuide);
-const isHome = !isContact && !isRequestStatus && !isFaq && !isGuidePage && !isDashboard && !isSavedData && !isPlan;
+const isHome = !isContact && !isFaq && !isGuidePage && !isDashboard && !isSavedData && !isPlan;
 const guidePage = document.querySelector('#guide-page');
 const guideRoutes = {
   renew: '?page=guides&topic=visa-renewal',
@@ -179,21 +185,12 @@ const savedDataHref = '?page=saved-data' + dashboardTopicQuery;
 if (isSavedData) document.querySelector('#saved-data-dashboard').href = '?page=dashboard' + dashboardTopicQuery;
 document.querySelector('#plan-page').hidden = !isPlan;
 document.querySelector('#contact-page').hidden = !isContact;
-document.querySelector('#request-status-page').hidden = !isRequestStatus;
-const navPages = { home: isHome, dashboard: isDashboard, discover: isGuidePage, forum: isFaq, contact: isContact, plan: isPlan, status: isRequestStatus };
+const navPages = { home: isHome, dashboard: isDashboard, discover: isGuidePage, forum: isFaq, contact: isContact, plan: isPlan };
 for (const [page, current] of Object.entries(navPages)) {
   if (current) document.querySelector('#nav-' + page).setAttribute('aria-current', 'page');
 }
 
-const consultationShortcut = document.querySelector('.consultation-shortcut');
-consultationShortcut.hidden = isHome;
 if (isHome) {
-  const landing = document.querySelector('#gioi-thieu');
-  const landingVisibility = new IntersectionObserver(([entry]) => {
-    consultationShortcut.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0;
-  });
-  landingVisibility.observe(landing);
-
   const mascots = document.querySelector('.hero-mascots');
   const mascot = mascots.querySelector('img');
   const greet = () => {
@@ -226,7 +223,7 @@ const highlightPages = {
   data: ['?page=saved-data', 'dashboardDataSettings'],
   discover: ['?page=guides', 'navDiscover'], renew: [guideRoutes.renew, 'guideOpenRenewal'],
   exit: [guideRoutes.exit, 'guideOpenDeparture'], plan: ['?page=plan', null],
-  forum: ['?page=faq', 'navForum'], contact: ['?page=contact', 'contactTitle'], status: ['?page=status', 'consultationTrackTitle']
+  forum: ['?page=faq', 'navForum'], contact: ['?page=contact', 'contactTitle'], status: ['?page=contact', 'staffSupportLink']
 };
 const activeContent = document.querySelector('#main > div:not([hidden])');
 const highlightExclusions = 'button,input,textarea,select,option,[contenteditable="true"],svg,dialog,script,style,template,#dashboard-important,#faq-view-dashboard,#faq-mark-feedback,[role="status"]';
@@ -237,7 +234,6 @@ function currentHighlightPage() {
   if (isDashboard) return 'dashboard';
   if (isSavedData) return 'data';
   if (isContact) return 'contact';
-  if (isRequestStatus) return 'status';
   return 'home';
 }
 function highlightPageLabel(page, lang) {
@@ -3293,6 +3289,10 @@ function openContainingDetails(target) {
 
 function revealDestination() {
   const id = location.hash.slice(1);
+  if (isContact && id === 'consultation') {
+    history.replaceState(history.state, '', '#staff-support-portal');
+    return document.getElementById('staff-support-portal');
+  }
   if (isDashboard && legacyDataAnchors.has(id)) {
     location.replace(savedDataHref);
     return;
@@ -3319,10 +3319,6 @@ function revealDestination() {
       faqHighlighter.refresh();
       return document.querySelector(`mark[data-highlight="${note.id}"]`) || anchor || section || activeContent;
     }
-  }
-  if (isContact && id === 'consultation') {
-    openConsultation(document.querySelector('#contact-page [data-open-consultation]'));
-    return;
   }
   if (isFaq) {
     const link = /^faq-([1-9]\d*)(?:-(en|vi)-\d+-\d+)?$/.exec(id);
@@ -3367,199 +3363,6 @@ window.addEventListener('hashchange', () => {
   const target = revealDestination();
   target?.scrollIntoView();
   if (isFaq && target === faqAnswer) faqAnswerTitle.focus({ preventScroll: true });
-});
-
-async function consultationApi(endpoint, body) {
-  const response = await fetch('./api/consultation/' + endpoint, body ? {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  } : undefined);
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error);
-  return data;
-}
-
-function initializeConsultation() {
-  const form = document.querySelector('#consultation-form');
-  const button = document.querySelector('#consultation-submit');
-  const submitStatus = document.querySelector('#consultation-submit-status');
-  const received = document.querySelector('#consultation-received');
-  const extraFields = document.querySelector('#consultation-extra');
-  const imageInput = document.querySelector('#consultation-image');
-  const removeImage = document.querySelector('#consultation-remove-image');
-
-  if (!onGitHubPages) {
-    consultationApi('config').then(config => {
-      extraFields.hidden = config.detailsAndImage !== true;
-    }).catch(() => {});
-  }
-
-  let requestKey;
-  let sending = false;
-  let submitMessage = '';
-
-  function render() {
-    const t = copy();
-    button.disabled = sending || onGitHubPages;
-    submitStatus.textContent = onGitHubPages ? t.onlineServiceClosed : submitMessage ? t[submitMessage] || t.consultationServerError : '';
-  }
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (sending) return;
-    const { name, email, topic, date, details } = Object.fromEntries(new FormData(form));
-    requestKey ||= crypto.randomUUID();
-    const data = { name: name.trim(), email: email.trim(), topic, date, requestKey, language };
-
-    const submissionDialog = form.closest('dialog');
-    sending = true;
-    form.inert = true;
-    received.hidden = true;
-    submitMessage = 'consultationSending';
-    render();
-    try {
-      if (!extraFields.hidden) {
-        data.details = details.trim();
-        const file = imageInput.files[0];
-        if (file) {
-          if (!imageInput.accept.split(',').includes(file.type) || !file.size || file.size > 3 * 1024 * 1024) {
-            throw new Error('consultationImageInvalid');
-          }
-          const content = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result.split(',')[1]);
-            reader.onerror = () => reject(new Error('consultationImageInvalid'));
-            reader.readAsDataURL(file);
-          });
-          data.image = { type: file.type, content };
-        }
-      }
-      const result = await consultationApi('requests', data);
-      document.querySelector('#consultation-reference').textContent = result.reference;
-      document.querySelector('#consultation-received-link').href = '?page=status&reference=' + encodeURIComponent(result.reference);
-      received.hidden = false;
-      submitMessage = '';
-    } catch (error) {
-      submitMessage = error.message;
-    } finally {
-      sending = false;
-      form.inert = false;
-      render();
-      if (submissionDialog.open) {
-        if (!received.hidden) document.querySelector('#consultation-received-title').focus();
-        else button.focus();
-      }
-    }
-  });
-
-  form.addEventListener('input', () => {
-    requestKey = undefined;
-    received.hidden = true;
-    submitMessage = '';
-    removeImage.hidden = !imageInput.files.length;
-    render();
-  });
-  removeImage.addEventListener('click', () => {
-    imageInput.value = '';
-    imageInput.dispatchEvent(new Event('input', { bubbles: true }));
-    imageInput.focus();
-  });
-
-  render();
-  return render;
-}
-
-function initializeRequestStatus() {
-  const form = document.querySelector('#request-status-form');
-  const message = document.querySelector('#request-status-message');
-  const result = document.querySelector('#request-status-result');
-  const reference = new URLSearchParams(location.search).get('reference');
-  if (/^GM-[0-9A-F]{16}$/i.test(reference || '')) document.querySelector('#status-reference').value = reference.toUpperCase();
-  const button = form.querySelector('button');
-  const labels = {
-    pending: 'consultationStagePending',
-    accepted: 'consultationStageAccepted',
-    failed: 'consultationStageFailed',
-    blocked: 'consultationStageBlocked'
-  };
-  let resultData;
-  let checking = false;
-  let statusKey = '';
-
-  function render() {
-    const t = copy();
-    button.disabled = checking || onGitHubPages;
-    message.textContent = onGitHubPages ? t.onlineServiceClosed : statusKey ? t[statusKey] || t.consultationServerError : '';
-    result.hidden = !resultData;
-    if (!resultData) return;
-    document.querySelector('#status-result-reference').textContent = resultData.reference;
-    const date = new Date(resultData.createdAt);
-    const dateElement = document.querySelector('#status-result-date');
-    dateElement.dateTime = date.toISOString();
-    dateElement.textContent = new Intl.DateTimeFormat(language === 'vi' ? 'vi-VN' : 'en-GB', {
-      dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh'
-    }).format(date) + ' (UTC+7)';
-    for (const key of ['team', 'confirmation']) {
-      const cell = document.querySelector('#status-' + key);
-      cell.dataset.stage = resultData[key];
-      cell.textContent = t[labels[resultData[key]]];
-    }
-  }
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (checking) return;
-    const data = Object.fromEntries(new FormData(form));
-    checking = true;
-    form.inert = true;
-    statusKey = 'consultationChecking';
-    resultData = undefined;
-    render();
-    try {
-      resultData = await consultationApi('status', data);
-      statusKey = '';
-    } catch (error) {
-      statusKey = error.message;
-    } finally {
-      checking = false;
-      form.inert = false;
-      render();
-      if (resultData) document.querySelector('#request-status-result-title').focus();
-      else button.focus();
-    }
-  });
-  form.addEventListener('input', () => {
-    resultData = undefined;
-    statusKey = '';
-    render();
-  });
-  return render;
-}
-
-let updateConsultation;
-const updateRequestStatus = isRequestStatus ? initializeRequestStatus() : null;
-
-const consultationDialog = document.querySelector('#consultation-dialog');
-let consultationScrollPosition;
-let consultationOpener;
-
-function openConsultation(opener) {
-  if (consultationDialog.open) return;
-  consultationOpener = opener;
-  consultationScrollPosition = window.scrollY;
-  consultationDialog.showModal();
-  updateConsultation ||= initializeConsultation();
-}
-
-document.querySelectorAll('[data-open-consultation]').forEach(button => {
-  button.addEventListener('click', () => openConsultation(button));
-});
-
-consultationDialog.querySelector('.consultation-close').addEventListener('click', () => consultationDialog.close());
-consultationDialog.addEventListener('close', () => {
-  window.scrollTo({ top: consultationScrollPosition, behavior: 'instant' });
-  consultationOpener?.focus({ preventScroll: true });
 });
 
 const planStorageKey = 'mobility-saved-plan';
@@ -4164,7 +3967,7 @@ function renderDashboardFaqs() {
       const topic = note.topic || (note.anchor?.startsWith('xuat-nhap-canh') || note.section?.startsWith('xuat-nhap-canh') ? 'exit' : 'renew');
       route += '&topic=' + legacyPages[guides[topic].id];
     }
-    source.href = route ? route + '#highlight-' + note.id : '?page=faq#faq-' + note.id;
+    source.href = note.page === 'status' ? route + '#staff-support-portal' : route ? route + '#highlight-' + note.id : '?page=faq#faq-' + note.id;
     source.lang = note.lang;
     source.querySelector('span').textContent = note.page ? highlightPageLabel(note.page, note.lang) : faqById.get(note.questionId)[note.lang][0];
     const remove = row.querySelector('button');
@@ -4403,11 +4206,6 @@ function renderLanguage() {
   }
   if (isContact) {
     document.title = copy().contactTitle + ' | Global Mobility';
-  }
-  updateConsultation?.();
-  if (isRequestStatus) {
-    document.title = copy().consultationTrackTitle + ' | Global Mobility';
-    updateRequestStatus();
   }
   mute.textContent = voice.muted ? copy().unmute : copy().mute;
   activeCue = undefined;
