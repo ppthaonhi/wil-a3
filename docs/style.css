@@ -227,6 +227,7 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
 }
 .mascot-plane {
   position: absolute;
+  pointer-events: none;
   z-index: 2;
   top: 12%;
   right: 9%;
@@ -243,6 +244,9 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
   position: absolute;
   z-index: 1;
   inset: 3% 4% 4%;
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 .mascot-stage::before {
   content: '';
@@ -253,16 +257,64 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
     radial-gradient(ellipse at 74% 50%, #30182740 0%, transparent 42%);
   filter: blur(5px);
 }
-.hero-mascot-image {
+.mascot-pair {
+  width: 100%;
+  width: min(100%, 118.9cqh);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mascot-button {
   position: relative;
-  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  height: 100%;
+  aspect-ratio: 22 / 37;
+}
+.mascot-button:focus-visible { outline-offset: -3px; }
+.mascot-button:disabled { cursor: inherit; }
+.hero-mascot-image, .mascot-motion {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  pointer-events: none;
   user-select: none;
+}
+.mascot-motion {
+  background-repeat: no-repeat;
+  background-size: 500% 500%;
+}
+.mascot-button:has(.mascot-motion:not([hidden])) .hero-mascot-image { visibility: hidden; }
+.mascot-button:active:not(:disabled) { scale: .99; }
+.mascot-hello, .mascot-hint {
+  position: absolute;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fffaf7;
+  color: var(--navy);
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.mascot-hello { inset: 5% auto auto 50%; translate: -50% 0; }
+.mascot-hint { inset: auto auto 4% 50%; translate: -50% 0; margin: 0; }
+.mascot-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .mascot-spark {
   position: absolute;
+  pointer-events: none;
   z-index: 1;
   width: clamp(14px, 3vw, 26px);
   aspect-ratio: 1;
@@ -1290,7 +1342,8 @@ mark[data-highlight] { cursor: text; }
   .hero-tagline { margin-top: 12px; }
   .hero-mascots { width: min(100%, 31rem); aspect-ratio: 1.61; justify-self: start; }
   .hero-mascots::before { inset: 7% 20% 8%; }
-  .mascot-stage { inset: 0 2% 1%; }
+  .mascot-stage { inset: 0 2% 4%; }
+  .mascot-hint { inset-block-end: 2%; }
   .mascot-plane { width: 9%; }
 }
 @media (max-width: 360px) {

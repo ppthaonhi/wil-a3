@@ -11,8 +11,10 @@ const files = new Map([
   ['content.js', 'text/javascript; charset=utf-8'],
   ['app.js', 'text/javascript; charset=utf-8'],
   ['hero.svg', 'image/svg+xml'],
-  ['mascots.webp', 'image/webp'],
-  ['mascots-greeting.webp', 'image/webp'],
+  ['mascot-bow.webp', 'image/webp'],
+  ['mascot-polo.webp', 'image/webp'],
+  ['mascot-bow-wave.webp', 'image/webp'],
+  ['mascot-polo-wave.webp', 'image/webp'],
   ['rmit-global-mobility.svg', 'image/svg+xml'],
   ['narration.mp3', 'audio/mpeg']
 ]);

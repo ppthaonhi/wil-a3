@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=45"><script src="./content.js?v=39" defer></script><script src="./app.js?v=44" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#13144a"><title>Global Mobility | RMIT Vietnam</title><link rel="stylesheet" href="./style.css?v=46"><script src="./content.js?v=40" defer></script><script src="./app.js?v=45" defer></script></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -117,12 +117,25 @@
           </ul>
         </nav>
       </div>
-      <div class="hero-mascots" role="img" data-label="art" aria-label="Two Global Mobility cats in white polos, one wearing a navy bow tie">
+      <div class="hero-mascots" role="group" data-label="art" aria-label="Global Mobility mascots">
         <span class="mascot-orbit" aria-hidden="true"></span>
         <span class="mascot-plane" aria-hidden="true"><svg><use href="#i-plane"/></svg></span>
-        <div class="mascot-stage" aria-hidden="true">
-          <img class="hero-mascot-image" src="./mascots.webp" data-greeting="./mascots-greeting.webp" alt="" width="880" height="740" decoding="async">
+        <div class="mascot-stage">
+          <div class="mascot-pair">
+            <button class="mascot-button" type="button" data-sprite="./mascot-bow-wave.webp" data-label="mascotBow" aria-label="Say hello to the cat in a bow tie" disabled>
+              <img class="hero-mascot-image" src="./mascot-bow.webp" alt="" width="440" height="740" decoding="async">
+              <span class="mascot-motion" aria-hidden="true" hidden></span>
+              <span class="mascot-hello" data-copy="mascotHello" aria-hidden="true" hidden>Hi!</span>
+            </button>
+            <button class="mascot-button" type="button" data-sprite="./mascot-polo-wave.webp" data-label="mascotPolo" aria-label="Say hello to the cat in a polo collar" disabled>
+              <img class="hero-mascot-image" src="./mascot-polo.webp" alt="" width="440" height="740" decoding="async">
+              <span class="mascot-motion" aria-hidden="true" hidden></span>
+              <span class="mascot-hello" data-copy="mascotHello" aria-hidden="true" hidden>Hi!</span>
+            </button>
+          </div>
         </div>
+        <p class="mascot-hint" id="mascot-hint" data-copy="mascotHint" hidden>Tap a cat to say hello</p>
+        <p class="mascot-status" id="mascot-status" role="status"></p>
         <span class="mascot-spark mascot-spark-left" aria-hidden="true"></span>
         <span class="mascot-spark mascot-spark-right" aria-hidden="true"></span>
       </div>

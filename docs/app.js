@@ -190,26 +190,80 @@ for (const [page, current] of Object.entries(navPages)) {
   if (current) document.querySelector('#nav-' + page).setAttribute('aria-current', 'page');
 }
 
-if (isHome && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+if (isHome) {
+  const stage = document.querySelector('.mascot-stage');
+  const status = document.querySelector('#mascot-status');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const poster = document.querySelector('.hero-mascot-image');
-  const visibility = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .35) return;
-    visibility.disconnect();
-    if (motion.matches) return;
-    const greeting = new Image(poster.width, poster.height);
-    greeting.className = poster.className;
-    greeting.alt = '';
-    greeting.decoding = 'async';
-    greeting.addEventListener('load', () => {
-      if (!motion.matches) poster.replaceWith(greeting);
-    }, { once: true });
-    greeting.src = poster.dataset.greeting;
-    motion.addEventListener('change', () => {
-      if (motion.matches && greeting.isConnected) greeting.replaceWith(poster);
+  // Each sprite sheet contains a 5 × 5 grid of frames, starting and ending at rest.
+  const frames = Array.from({length: 25}, (_, index) => ({
+    backgroundPosition: `${(index % 5) * 25}% ${Math.floor(index / 5) * 25}%`,
+    easing: 'steps(1, end)'
+  }));
+  const waveActions = [];
+  let intro;
+
+  for (const button of stage.querySelectorAll('.mascot-button')) {
+    const sprite = button.querySelector('.mascot-motion');
+    const hello = button.querySelector('.mascot-hello');
+    let sheet;
+    let wave;
+    let helloTimer;
+
+    const play = async () => {
+      if (motion.matches || !sprite.animate) return;
+      if (!sheet) {
+        const image = new Image();
+        image.src = button.dataset.sprite;
+        sheet = image.decode().then(() => {
+          sprite.style.backgroundImage = `url("${image.src}")`;
+          return true;
+        }).catch(() => {
+          sheet = null;
+          return false;
+        });
+      }
+      if (!await sheet || motion.matches) return;
+      wave?.cancel();
+      sprite.hidden = false;
+      const current = sprite.animate(frames, 2000);
+      wave = current;
+      current.onfinish = () => {
+        if (wave !== current) return;
+        sprite.hidden = true;
+        wave = null;
+      };
+    };
+
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      intro?.disconnect();
+      clearTimeout(helloTimer);
+      hello.hidden = false;
+      status.textContent = copy().mascotHello;
+      helloTimer = setTimeout(() => {
+        hello.hidden = true;
+        if (!stage.querySelector('.mascot-hello:not([hidden])')) status.textContent = '';
+      }, 2300);
+      void play();
     });
-  }, { threshold: .35 });
-  if (!motion.matches) visibility.observe(poster);
+    motion.addEventListener('change', () => {
+      if (!motion.matches) return;
+      wave?.cancel();
+      wave = null;
+      sprite.hidden = true;
+    });
+    waveActions.push(play);
+  }
+
+  document.querySelector('#mascot-hint').hidden = false;
+  if ('IntersectionObserver' in window && !navigator.connection?.saveData && !motion.matches) {
+    intro = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .35) return;
+      intro.disconnect();
+      for (const play of waveActions) void play();
+    }, { threshold: .35 });
+    intro.observe(stage);
+  }
 }
 
 const faqTopicSelect = document.querySelector('#faq-topic-select');
