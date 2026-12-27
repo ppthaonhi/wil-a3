@@ -288,6 +288,42 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
   background-size: 500% 500%;
 }
 .mascot-button:has(.mascot-motion:not([hidden])) .hero-mascot-image { visibility: hidden; }
+.mascot-gaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mascot-button:has(.mascot-motion:not([hidden])) .mascot-gaze { visibility: hidden; }
+.mascot-eye {
+  position: absolute;
+  left: var(--eye-x);
+  top: var(--eye-y);
+  width: var(--eye-width);
+  height: var(--eye-height);
+  background: var(--iris-sheet) var(--iris-position) 0 / 400% 100% no-repeat;
+}
+.mascot-iris {
+  position: absolute;
+  inset: var(--iris-inset-y) var(--iris-inset-x);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.mascot-pupil {
+  position: absolute;
+  inset: 10.6%;
+  border-radius: 50%;
+  background: #15191b;
+  transition: transform 105ms ease-out;
+}
+.mascot-pupil::after {
+  content: '';
+  position: absolute;
+  inset: 15% auto auto 70%;
+  width: 29%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f3dcac;
+}
 .mascot-button:active:not(:disabled) { scale: .99; }
 .mascot-hello, .mascot-hint {
   position: absolute;

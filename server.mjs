@@ -15,6 +15,7 @@ const files = new Map([
   ['mascot-polo.webp', 'image/webp'],
   ['mascot-bow-wave.webp', 'image/webp'],
   ['mascot-polo-wave.webp', 'image/webp'],
+  ['mascot-irises.webp', 'image/webp'],
   ['rmit-global-mobility.svg', 'image/svg+xml'],
   ['narration.mp3', 'audio/mpeg']
 ]);

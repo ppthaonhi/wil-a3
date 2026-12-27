@@ -190,10 +190,73 @@ for (const [page, current] of Object.entries(navPages)) {
   if (current) document.querySelector('#nav-' + page).setAttribute('aria-current', 'page');
 }
 
+function initializeMascotGaze(stage, reducedMotion) {
+  const pair = stage.querySelector('.mascot-pair');
+  const layers = [...pair.querySelectorAll('.mascot-gaze')];
+  const eyes = [...pair.querySelectorAll('.mascot-iris')].map(iris => ({
+    iris, pupil: iris.querySelector('.mascot-pupil')
+  }));
+  let pointer;
+  let frame;
+  let requested = false;
+  let ready = false;
+
+  function look() {
+    frame = 0;
+    if (!pointer || reducedMotion.matches) return;
+    const stageBounds = stage.getBoundingClientRect();
+    if (stageBounds.bottom <= 0 || stageBounds.top >= innerHeight) return;
+    if (!ready) {
+      if (!requested) {
+        requested = true;
+        const sheet = new Image();
+        sheet.src = pair.dataset.irisSheet;
+        sheet.decode().then(() => {
+          pair.style.setProperty('--iris-sheet', `url("${sheet.src}")`);
+          ready = true;
+          queueLook();
+        }).catch(() => { /* The rendered stills remain visible. */ });
+      }
+      return;
+    }
+
+    for (const layer of layers) layer.hidden = false;
+    for (const { iris, pupil } of eyes) {
+      const bounds = iris.getBoundingClientRect();
+      const x = pointer.x - bounds.left - bounds.width / 2;
+      const y = pointer.y - bounds.top - bounds.height / 2;
+      const travel = 14 / Math.max(75, Math.hypot(x, y));
+      pupil.style.transform = `translate(${x * travel}%, ${y * travel}%)`;
+    }
+  }
+
+  function queueLook() {
+    if (!frame) frame = requestAnimationFrame(look);
+  }
+
+  function reset() {
+    pointer = null;
+    for (const layer of layers) layer.hidden = true;
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    queueLook();
+  }, { passive: true });
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse') reset();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', reset);
+  window.addEventListener('blur', reset);
+  reducedMotion.addEventListener('change', reset);
+}
+
 if (isHome) {
   const stage = document.querySelector('.mascot-stage');
   const status = document.querySelector('#mascot-status');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  initializeMascotGaze(stage, motion);
   // Each sprite sheet contains a 5 × 5 grid of frames, starting and ending at rest.
   const frames = Array.from({length: 25}, (_, index) => ({
     backgroundPosition: `${(index % 5) * 25}% ${Math.floor(index / 5) * 25}%`,
