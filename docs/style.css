@@ -561,9 +561,23 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
 .plan-composer textarea:focus-visible { outline: 3px solid #6268ed; outline-offset: 3px; }
 .plan-submit-row { text-align: center; }
 #plan-goal-hint { margin: 0 0 8px; color: var(--navy); }
-.plan-submit { min-width: 11rem; }
+.plan-submit { min-width: min(100%, 14rem); }
+.plan-submit-progress { display: inline-flex; align-items: center; gap: 9px; }
+.plan-submit:not([aria-disabled="true"]) .plan-submit-progress,
+.plan-submit[aria-disabled="true"] .plan-submit-label { display: none; }
+.plan-spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff80;
+  border-inline-end-color: #fff;
+  border-radius: 50%;
+  animation: plan-spinner .7s linear infinite;
+}
+@keyframes plan-spinner { to { transform: rotate(1turn); } }
 .plan-examples button[aria-pressed="true"] { outline: 2px solid var(--red); outline-offset: -2px; background: #fff7f8; }
 .plan-submit:hover { background: #bc002e; }
+.plan-submit[aria-disabled="true"] { background: #a90031; cursor: progress; }
 .plan-preview-note {
   display: flex;
   flex-wrap: wrap;
@@ -684,11 +698,10 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
 .plan-character {
   position: absolute;
   z-index: 1;
-  bottom: -8%;
-  left: 8%;
-  height: 105%;
-  aspect-ratio: 3 / 4;
-  background: url('./hero.svg') left center / 200% 100% no-repeat;
+  inset: -14% auto auto 4%;
+  width: 64%;
+  height: 126%;
+  object-fit: contain;
 }
 .plan-prop {
   position: absolute;
@@ -705,7 +718,6 @@ body:has(#home-page:not([hidden])) { min-height: calc(100svh + 100dvh + 1px); }
 .plan-prop svg { width: 53%; height: 53%; }
 [data-plan-example="exit"] .plan-scene { background: #ffeae6; color: #ab2042; }
 [data-plan-example="exit"] .plan-scene::before { background: #f9d3cc; }
-[data-plan-example="exit"] .plan-character { background-position: right center; }
 [data-plan-example="exit"] .plan-prop { inset-block-start: 17%; transform: rotate(6deg); }
 .plan-example-label {
   display: flex;
@@ -2018,6 +2030,8 @@ html:has(.consultation-dialog[open]) { overflow: hidden; }
   #plan-builder .plan-examples { grid-template-columns:1fr; }
   #plan-builder .plan-examples button { display:grid; grid-template-columns:30% minmax(0,1fr); }
   #plan-builder .plan-scene { height:74px; }
+  .plan-character { inset-inline-start: 1%; }
+  .plan-scene .plan-prop { height: 28%; inset: 15% 7% auto auto; }
   .plan-panel .wizard-continue { justify-content:center; width:100%; }
 }
 

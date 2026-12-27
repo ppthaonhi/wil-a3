@@ -3728,6 +3728,9 @@ function prepareTimeline(plan) {
 
 function initializePlanner() {
   const form = document.getElementById('plan-form');
+  const builder = document.getElementById('plan-builder');
+  const submit = document.getElementById('plan-submit');
+  const status = document.getElementById('plan-update-status');
   const result = document.getElementById('plan-result');
   const start = form.elements.startDate, target = form.elements.targetDate, kind = form.elements.dateKind;
   const panels = [...form.querySelectorAll('[data-plan-step]')];
@@ -3775,6 +3778,7 @@ function initializePlanner() {
   }
   let pending, requestLanguage, renderedLanguage;
   let saveError = false;
+  let generationTimer;
 
   function refreshChoices() {
     for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.planExample === goal));
@@ -3833,9 +3837,9 @@ function initializePlanner() {
     const heading = complete ? document.getElementById('plan-result-title') : panels[step].querySelector('h2');
     document.title = (complete ? heading.textContent : copy().planStepPosition(step + 1) + ' · ' + progress[step].querySelector('strong').textContent) + ' | Plan with AI';
     if (focus) {
-      document.getElementById('plan-update-status').textContent = complete ? '' : copy().planStepPosition(step + 1);
+      status.textContent = complete ? '' : copy().planStepPosition(step + 1);
       heading.focus({preventScroll:true});
-      const area = complete ? result : document.getElementById('plan-builder');
+      const area = complete ? result : builder;
       const bounds = area.getBoundingClientRect();
       if (bounds.top < 0 || bounds.top > window.innerHeight / 2) area.scrollIntoView({block:'start'});
     }
@@ -3849,6 +3853,7 @@ function initializePlanner() {
   }
 
   back.addEventListener('click', () => {
+    cancelGeneration();
     if (step > 0 && step < 3) {
       if (history.state?.previousPlanStep === step - 1) { history.back(); return; }
       step--;
@@ -3858,6 +3863,7 @@ function initializePlanner() {
   });
   document.getElementById('plan-next').addEventListener('click', () => goTo(2));
   window.addEventListener('popstate', event => {
+    cancelGeneration();
     if (refreshAfterExternalReset()) return;
     const restored = readPlanDraft(event.state);
     const destination = restored?.step ?? (event.state?.planRevision === dataRevision ? event.state?.planStep : undefined);
@@ -3983,7 +3989,10 @@ function initializePlanner() {
     refreshChoices();
     goTo(1);
   }));
+  form.addEventListener('input', cancelGeneration);
+  window.addEventListener('pagehide', cancelGeneration);
   form.addEventListener('change', event => {
+    cancelGeneration();
     const input = event.target;
     if (input.name === 'extra') {
       if (input.checked) extras[goal].add(input.value);
@@ -3992,9 +4001,30 @@ function initializePlanner() {
     if (input.name === 'family' || input === start) refreshChoices();
     rememberStep();
   });
+  function showGenerationStatus(generating) {
+    submit.setAttribute('aria-disabled', String(generating));
+    builder.setAttribute('aria-busy', String(generating));
+    status.textContent = generating ? copy().planGenerating : '';
+  }
+
+  function cancelGeneration() {
+    if (generationTimer === undefined) return;
+    clearTimeout(generationTimer);
+    generationTimer = undefined;
+    showGenerationStatus(false);
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (step !== 2 || !goal) return;
+    if (step !== 2 || !goal || generationTimer !== undefined) return;
+    showGenerationStatus(true);
+    // Give the transition time to register before replacing the form with the timeline.
+    generationTimer = window.setTimeout(createPlan, 800);
+  });
+
+  function createPlan() {
+    cancelGeneration();
+    if (refreshAfterExternalReset()) return;
     const family = form.elements.family.value;
     const selection = {topic:goal, start:start.value, date:target.value, dateKind:kind.value, family,
       extras:timelineOptions[goal].filter(id => extras[goal].has(id)),
@@ -4016,7 +4046,7 @@ function initializePlanner() {
     render();
     goTo(3);
     if (!pending && !plan.tips?.[language]) void refine();
-  });
+  }
   result.addEventListener('submit', event => {
     if (event.target.id !== 'timeline-add') return;
     event.preventDefault();
@@ -4063,6 +4093,7 @@ function initializePlanner() {
     }
   });
   return function update() {
+    if (generationTimer !== undefined) status.textContent = copy().planGenerating;
     refreshChoices();
     document.getElementById('plan-how-steps').innerHTML = planDetails[language].howTo.map(([symbol,title,detail],i) =>
       `<li>${icon(symbol)}<div><span class="plan-how-number">${copy().guideStepNumber(i+1)}</span><h3>${title}</h3><p>${detail}</p></div></li>`).join('');
