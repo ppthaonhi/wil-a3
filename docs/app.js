@@ -4019,7 +4019,7 @@ function initializePlanner() {
     if (step !== 2 || !goal || generationTimer !== undefined) return;
     showGenerationStatus(true);
     // Give the transition time to register before replacing the form with the timeline.
-    generationTimer = window.setTimeout(createPlan, 800);
+    generationTimer = window.setTimeout(createPlan, 1600);
   });
 
   function createPlan() {
